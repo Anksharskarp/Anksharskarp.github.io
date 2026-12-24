@@ -2,7 +2,7 @@
   {
     "id": "photon-lab",
     "title": "Photon arrival lab",
-    "description": "I simulate light hitting one pixel, then compare the arrival times with the timestamps a detector actually records. The browser view puts the two traces side by side.",
+    "description": "Compare the photons that reach a pixel with the ones a detector picks up. Adjust the reset time to see which arrivals it misses.",
     "stack": [
       "Python",
       "NumPy"
@@ -14,7 +14,7 @@
   },
   {
     "title": "Asymptotic",
-    "description": "I built a Rust launcher for Minecraft Java Edition. I use it to inspect saves one layer at a time and time redstone pulses while a circuit is running.",
+    "description": "A Minecraft launcher with an offline map viewer. I can open a save layer by layer or measure how long a redstone pulse lasts in game.",
     "stack": [
       "Rust",
       "Fabric"
@@ -26,7 +26,7 @@
   },
   {
     "title": "Pip",
-    "description": "An offline food guide for iOS and Android. I can look up ingredients, compare foods per 100 grams and plan meals from the same index.",
+    "description": "An offline food guide for iOS and Android. Compare ingredients and nutrition side by side, then put together a meal.",
     "stack": [
       "React Native",
       "TypeScript"
@@ -38,7 +38,7 @@
   },
   {
     "title": "Differential equations",
-    "description": "Click anywhere in a direction field to draw the solution through that point. Switch to a phase plane to see what happens when you change the damping on a spring.",
+    "description": "Click a point to draw a solution curve, or change the damping on a spring and watch its path change.",
     "stack": [
       "JavaScript",
       "SVG"
@@ -51,7 +51,7 @@
   {
     "id": "finmath",
     "title": "Finmath",
-    "description": "A Python package I worked on with Purdue’s Boiler Quant club. I wrote the C++ time series tools and the Black–Scholes and binomial tree pricing models.",
+    "description": "I wrote the C++ time series tools and the Black–Scholes and binomial pricing models for Boiler Quant’s Python package.",
     "stack": [
       "C++",
       "Python",
@@ -64,7 +64,7 @@
   },
   {
     "title": "Ecofriend",
-    "description": "I built Ecofriend to help people find local resources after a natural disaster. I entered it in the 2024 Congressional App Challenge and released it on iOS and Android.",
+    "description": "I built this app to help people find local resources after a natural disaster. I released it on iOS and Android for the 2024 Congressional App Challenge.",
     "stack": [
       "React Native",
       "Expo"

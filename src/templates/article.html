@@ -1,0 +1,28 @@
+<header class="article-header">
+  <a class="back-link" href="../">← Blog</a>
+  <p class="eyebrow">{{context}}</p>
+  <h1>{{title}}</h1>
+  <p class="article-deck">{{deck}}</p>
+  <div class="article-meta">
+    <span>{{author}}</span>
+    <time datetime="{{date}}">{{dateLabel}}</time>
+    <span>{{minutes}} min read</span>
+  </div>
+</header>
+<div class="article-layout">
+  <aside class="article-toc">
+    <nav aria-label="On this page">
+      <details open>
+        <summary>On this page</summary>
+        <ol>{{toc}}</ol>
+      </details>
+    </nav>
+  </aside>
+  <article class="article-body" aria-label="Article content" data-example="{{example}}">
+    {{body}}
+    <nav class="article-links" aria-label="More articles">
+      <a href="../">← All articles</a>
+      {{adjacent}}
+    </nav>
+  </article>
+</div>

@@ -7,7 +7,7 @@ modules change. Refresh the browser to see the result.
 ## Homepage sections
 
 `src/templates/home.html` places About immediately after the hero and before
-Selected work. The numbered sections are About (01), Selected work (02), Experience
+Projects. The numbered sections are About (01), Projects (02), Experience
 (03), Blog (04), and Contact (05). About text, education, and skills
 remain in `src/templates/partials/about.html`.
 
@@ -36,7 +36,6 @@ Add an object to `content/experience.json`. Its position controls display order.
   "organization": "Organization name",
   "role": "Role title",
   "dates": "May — Aug 2027",
-  "category": "Research",
   "paragraphsHtml": [
     "Describe what you built and the result. Use <strong>emphasis</strong> sparingly."
   ],
@@ -48,8 +47,12 @@ Add an object to `content/experience.json`. Its position controls display order.
 }
 ```
 
-`link` and `details` are optional. Supply all the other fields. Keep dates and role
-classification consistent with the owner's explicit information.
+The link and details are optional. Keep the main contribution visible when
+the details are closed. For an organization with semester projects, replace
+`role` and `paragraphsHtml` with a `terms` array, newest first. Each item has
+`term`, `name`, `description` and optionally `role` and `href`. The role belongs
+to that semester. Link to the continuing position if the work outlasted the term.
+See Purdue Stack in [experience.json](../content/experience.json).
 
 ## Project rows
 
@@ -85,7 +88,7 @@ The larger featured project has a different diagram layout and lives in
    provide `toc: [{ "id": "section-name", "label": "Short label" }]` in metadata.
    Every referenced ID must exist; broken anchors fail the build.
 4. Set `featured: true` on the post you want first on the homepage and remove it from the
-   previous featured post. The homepage shows three articles. The blog index lists them all. The URL becomes
+   previous featured post. The homepage list shows three articles. The hero links to the newest post by date. The blog index lists them all. The URL becomes
    `blog/<slug>/`.
 5. Run `npm run check`, then commit the source and generated public files.
 

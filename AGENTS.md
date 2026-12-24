@@ -2,6 +2,7 @@
 
 Before adding or changing a page or component, read:
 
+- [Contributing](CONTRIBUTING.md)
 - [Theme and design system](documentation/design-system.md)
 - [Writing conventions](documentation/writing-conventions.md)
 - [Adding pages](documentation/new-pages.md)

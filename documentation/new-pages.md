@@ -5,6 +5,13 @@ Read [the design system](design-system.md) and
 templates, and CSS rather than copying a generated page. This guide describes
 the current generator; the snippets are examples, not additional public routes.
 
+## Decide what belongs on the page
+
+Name the subject in a few words. Put the useful detail close to it. A list
+can go straight from its title to the first entry. For an article, check that
+the title, short introduction and first paragraph each add something.
+Use the [contribution checklist](../CONTRIBUTING.md) when reviewing the draft.
+
 ## Choose the existing pattern
 
 | Addition | Starting point |
@@ -15,7 +22,7 @@ the current generator; the snippets are examples, not additional public routes.
 | Standalone reading/list page | Use `page()` with a template and the existing header/section/link patterns |
 | Interactive utility | Follow Tools' shared shell, scoped layout, template partials, optional entry module, and separate computation modules |
 
-The homepage order remains hero, About, Selected work, Experience, Blog, Contact,
+The homepage order remains hero, About, Projects, Experience, Blog, Contact,
 then the optional terminal. Keep anchors, numbering, navigation, and terminal help
 consistent when a section is deliberately moved.
 

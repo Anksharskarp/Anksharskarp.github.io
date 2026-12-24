@@ -51,7 +51,7 @@ homepage anchors and terminal commands still resolve to the current sections.
 Old article files are retained when an entry is removed from the index; deleting or
 redirecting an old URL must be an intentional content decision.
 
-The homepage order is hero, About (01), Selected work (02), Experience (03), Blog
+The homepage order is hero, About (01), Projects (02), Experience (03), Blog
 (04), Contact (05), then the optional terminal. `src/templates/home.html` controls
 document order; the About content stays in its own partial. Shared navigation and
 terminal help list About before Work. Reorder the source HTML when moving a

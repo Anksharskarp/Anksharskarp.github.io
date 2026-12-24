@@ -15,7 +15,7 @@ Use a partial under `src/templates/partials/` for a larger section with a distin
 layout. Register it in `scripts/lib/site.mjs`, then add its placeholder to
 `src/templates/home.html`. Use semantic headings and preserve a single `h1` per page.
 
-The homepage begins with the hero and About, followed by Selected work, Experience,
+The homepage begins with the hero and About, followed by Projects, Experience,
 Blog, and Contact. Move sections in source order and keep section numbers, shared
 navigation, and terminal help aligned; do not use CSS ordering to move them.
 
@@ -50,7 +50,10 @@ Playback only starts on request and pauses when the trace leaves the screen.
 
 `assets/js/article.js` tracks reading position, highlights the current section
 and adds a copy button to each code sample when the Clipboard API is available.
-Article text and the contents list remain ordinary HTML.
+[The article template](../src/templates/article.html) renders the text, section
+links and a link to another post. The native contents disclosure is open by
+default. On screens up to 760px the browser module folds it so readers see
+the opening paragraph sooner.
 
 The class explorer loads `assets/js/classes.js` to filter the generated
 semester lists in place. The Euler article loads `assets/js/spiral-example.js`

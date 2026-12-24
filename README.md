@@ -4,8 +4,9 @@ A static portfolio with a terminal/voxel theme, neutral colors, technical articl
 a [class explorer](classes/), an interactive Three.js logic board, and a [differential-equations utility](tools/).
 Existing GitHub Pages URLs are preserved.
 
-**Writing should be clear, direct, and natural. Do not use marketing-style labels
-or slogans.** See [writing conventions](documentation/writing-conventions.md).
+Start with [Contributing](CONTRIBUTING.md) for the writing, layout and review
+checklist. The [writing guide](documentation/writing-conventions.md) records
+current roles and examples of the site’s voice.
 
 For future pages, follow the [theme and design system](documentation/design-system.md)
 and [page-building guide](documentation/new-pages.md). They document the implemented

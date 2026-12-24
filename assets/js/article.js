@@ -70,3 +70,11 @@ if (navigator.clipboard?.writeText) {
     block.before(toolbar);
   }
 }
+
+const contents = document.querySelector(".article-toc details");
+const narrow = matchMedia("(max-width: 760px)");
+function arrangeContents() {
+  contents.open = !narrow.matches;
+}
+arrangeContents();
+narrow.addEventListener("change", arrangeContents);

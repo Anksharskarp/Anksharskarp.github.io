@@ -13,27 +13,46 @@ function rowId(entry) {
   return entry.id ? ` id="${e(entry.id)}"` : "";
 }
 
+function semesterProjects(terms) {
+  return `<dl class="semester-projects">${terms.map((project) => {
+    if (!project.term || !project.name || !project.description)
+      throw new Error("A semester project needs a term, name and description");
+    const name = project.href
+      ? `<a href="${safeHref(project.href)}">${e(project.name)}</a>`
+      : e(project.name);
+    return `<div>
+      <dt>${name} <span>${e(project.term)}</span></dt>
+      <dd>${project.role ? `<span class="role">${e(project.role)}</span>` : ""}${e(project.description)}</dd>
+    </div>`;
+  }).join("")}</dl>`;
+}
+
 export function experienceRow(entry, diagram = "") {
+  const grouped = Array.isArray(entry.terms) && entry.terms.length > 0;
   if (
     !entry.organization ||
-    !entry.role ||
-    !Array.isArray(entry.paragraphsHtml)
+    !entry.dates ||
+    (!grouped && (!entry.role || !Array.isArray(entry.paragraphsHtml)))
   )
-    throw new Error(
-      "Experience requires organization, role, and paragraphsHtml",
-    );
+    throw new Error("Experience needs an organization, dates and a role or semester projects");
+
+  const header = [
+    `<h3>${e(entry.organization)}</h3>`,
+    entry.role && `<p class="role">${e(entry.role)}</p>`,
+    `<p class="experience-date">${e(entry.dates)}</p>`,
+    linkTo(entry.link),
+  ].filter(Boolean).join("\n");
+  const body = grouped
+    ? semesterProjects(entry.terms)
+    : entry.paragraphsHtml.map((html) => `<p>${html}</p>`).join("");
   const details = entry.details;
-  return `<article class="experience-row"${rowId(entry)}>
-    <div class="experience-date">${e(entry.dates)}<span>${e(entry.category)}</span></div>
-    <div class="experience-content">
-      <h3>${e(entry.organization)}</h3><p class="role">${e(entry.role)}</p>
-      ${entry.paragraphsHtml.map((html) => `<p>${html}</p>`).join("")}
-${linkTo(entry.link)}${
-    details
-      ? `<details class="experience-details"><summary>${e(details.summary)}</summary>
+  const more = details
+    ? `<details class="experience-details"><summary>${e(details.summary)}</summary>
         <p>${details.bodyHtml}</p>${diagram}</details>`
-      : ""
-  }</div>
+    : "";
+  return `<article class="experience-row"${rowId(entry)}>
+    <header>${header}</header>
+    <div class="experience-content">${body}${more}</div>
   </article>`;
 }
 

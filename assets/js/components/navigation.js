@@ -29,22 +29,29 @@ export function initNavigation() {
     .map((link) => document.getElementById(link.hash.slice(1)))
     .filter(Boolean);
   if (!sections.length || !("IntersectionObserver" in window)) return;
-  const visible = new Set();
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) =>
-        entry.isIntersecting
-          ? visible.add(entry.target.id)
-          : visible.delete(entry.target.id),
-      );
-      const current = sections.find((section) => visible.has(section.id));
-      links.forEach((link) => {
-        if (current && link.hash === `#${current.id}`)
-          link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      });
-    },
-    { rootMargin: "-120px 0px -50% 0px", threshold: 0 },
-  );
-  sections.forEach((section) => observer.observe(section));
+  // Use the same offset as fragment navigation, even with the two-line header.
+  let observer;
+  function watchSections() {
+    observer?.disconnect();
+    const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+    const line = Math.min(innerHeight - 1, Math.ceil(offset) + 2);
+    const visible = new Set();
+    observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        }
+        for (const link of links) {
+          if (visible.has(link.hash.slice(1)))
+            link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        }
+      },
+      { rootMargin: `-${line}px 0px ${line + 1 - innerHeight}px 0px` },
+    );
+    sections.forEach((section) => observer.observe(section));
+  }
+  watchSections();
+  window.addEventListener("resize", watchSections);
 }

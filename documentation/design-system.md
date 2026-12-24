@@ -11,6 +11,19 @@ Use this guide with [writing conventions](writing-conventions.md) and
 labels should name real actions and subjects. Use “Parameters,” “Read article,”
 and “Apply changes,” without slogans or fictional operating-system terminology.
 
+## Visual hierarchy
+
+Keep one clear starting point. In the homepage introduction the name comes
+first, followed by a short description, contact links and the latest post.
+Keep project titles and dates easy to scan. Use the existing rows and generous
+section spacing before introducing more decoration. Reserve the strongest
+contrast for text and controls people use.
+
+On wide screens align an article’s title, introduction and body on the same
+left edge. The back link sits above the contents column. On phones, let dates
+sit above project names and give text the full width. Check the longest name
+and the narrowest screen together.
+
 ## Source of truth
 
 Edit [CSS modules](../assets/css/modules/), not the generated
@@ -105,12 +118,12 @@ Font metrics can vary by operating system, so allow wrapping and flexible widths
 | Tools input and select | `13px/1.6`; `16px` at ≤560px |
 
 Page titles have different roles; there is no single global h1 size. The homepage
-hero uses `clamp(58px, 6.5vw, 80px)` on wide screens. The blog index uses `42px`,
+hero uses `clamp(32px, 4.85vw, 62px)` on wide screens. The blog index uses `42px`,
 then `38px` at ≤760px and `34px` at ≤660px. Articles use
 `clamp(30px, 3.3vw, 40px)`, then `36px` at ≤760px and `30px` at ≤660px.
 Tools uses `clamp(30px, 3.4vw, 42px)`, then `32px` at ≤560px. All use weight `500`.
 Reuse the appropriate page pattern; a utility does not need the homepage's name
-scale. The hero's additional responsive sizes remain local to that component.
+scale. The hero uses 4.7vw at 661–760px and `clamp(30px, 9.75vw, 54px)` below that.
 
 Keep main explanations at the existing 13–14px reading size. Small 9–10px text
 belongs to secondary coordinates, metadata, and the compact PCB caption; it is
@@ -163,7 +176,7 @@ their text. Plots and the board preserve vertical touch scrolling and pinch zoom
 | Text navigation | `.text-link`: visible underline and optional decorative arrow; use an anchor with a real destination |
 | Numbered section | `.page-section` + `.section-heading`: fine top rule, small outlined corner squares, CSS `#` prefix, optional ordinal eyebrow |
 | Terminal title bar | `.terminal-bar` + `.window-dots`: muted strip, three 7px square marks, concise title/path; marks are `aria-hidden` |
-| Project and article rows | `projectCard()` and `postCard()` use 19px titles, a fine top rule, and 26px vertical padding |
+| Project and article rows | `projectCard()` and `postCard()` use 18px titles, a fine rule between rows and 22px vertical padding |
 | Featured work | `.featured-work` pairs a project description with an interactive measurement on the open page |
 | Tools panels | `.ode-panel` / `.ode-plot-panel`: panel fill, 1px edge, 3px hard shadow, separate title/body regions |
 | Supporting detail | Native `<details>` / `<summary>`; compact explanation stays in document flow |

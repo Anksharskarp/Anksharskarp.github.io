@@ -74,10 +74,11 @@
     gap: 6px;
   }
   .course-filters:not([hidden]) {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+    gap: 12px;
   }
-  .course-filters .pixel-button {
-    justify-self: start;
+  .course-filters label:first-child {
+    grid-column: 1 / -1;
   }
 }
 @media (max-width: 660px) {
@@ -85,14 +86,27 @@
     font-size: 16px;
   }
   .course-filters:not([hidden]) {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+  .course-filters .pixel-button {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: end;
+    min-width: 64px;
+  }
+  .course-filters label:first-child {
+    grid-row: 1;
+    margin-right: 76px;
+  }
+  .course-filters select {
+    padding-inline: 5px;
+  }
+  .course-count {
+    margin: 18px 0;
   }
   .semester li:not([hidden]) {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-@media (max-width: 660px) {
   .classes-page .blog-header {
     padding: 26px 0;
   }

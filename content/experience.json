@@ -1,69 +1,80 @@
 [
   {
-    "organization": "Purdue University · Computer Science",
-    "role": "Undergraduate Researcher",
+    "organization": "Purdue University",
+    "role": "Undergraduate Researcher · Computer Science",
     "dates": "Aug 2026 — Present",
-    "category": "Research",
     "paragraphsHtml": [
-      "I built a Python and NumPy simulator for single-photon detection. I use it to test how timing jitter, missed photons and the time a detector takes to reset affect the spectrum of a signal."
+      "I study single-photon detection with Professor Sotiris Nousias. I wrote a simulator to see how much of a signal we can recover when the detector misses photons or records them a little late."
     ],
     "details": {
-      "summary": "Detector model",
-      "bodyHtml": "The browser interface lets me vary detection efficiency, dark counts, dead time and jitter. I check the photon counts and Fourier peaks against test cases with sparse arrivals, pulse trains, aliasing and saturation."
+      "summary": "How I test it",
+      "bodyHtml": "I start with a train of light pulses at a known frequency. Then I vary the detector’s reset time, add timing jitter and check whether the same peak still shows up in the spectrum."
     }
   },
   {
+    "id": "peer-network",
     "organization": "The Peer Network",
     "role": "Mobile App Developer",
-    "dates": "May 2026 — Present",
-    "category": "Mobile development",
+    "dates": "Spring 2026 — Present",
     "paragraphsHtml": [
-      "I worked on booking and video calls for a React Native telehealth app. Our team of eight launched it on iOS and Android. The app served <strong>900+ users</strong>, and appointment rebooking rose <strong>34%</strong>."
+      "I started on the mobile app through <a href=\"#purdue-stack\">Purdue Stack</a> in spring 2026. I stayed on over the summer and still work on appointment booking and video calls with peer counselors."
     ],
-    "link": {
-      "href": "blog/keeping-a-call-alive/",
-      "label": "Read article"
-    },
-    "id": "peer-network",
     "details": {
-      "summary": "Booking and video",
-      "bodyHtml": "I used Cronofy for scheduling and a mutex to keep two requests from booking the same slot. Amazon Chime handles video calls between patients and licensed peer counselors.",
+      "summary": "Booking and video calls",
+      "bodyHtml": "We shipped the React Native app on iOS and Android as a team of eight. The app reached 900+ users, and appointment rebooking rose 34%. I used Cronofy for scheduling and added a lock so two requests couldn’t book the same slot. I also wrote about <a href=\"blog/keeping-a-call-alive/\">what happens when a login expires during a call</a>.",
       "diagram": "peer-diagram"
     }
   },
   {
+    "id": "purdue-stack",
     "organization": "Purdue Stack",
-    "role": "Project Lead & Full-Stack Developer",
-    "dates": "Sep 2025 — Present",
-    "category": "Software development",
-    "paragraphsHtml": [
-      "I led development of an Electron interface for SeisGo and added Fourier series analysis to the Python package. The lab cut seismic analysis time by 34% compared with its Jupyter workflow."
+    "dates": "Fall 2025 — Fall 2026",
+    "link": {
+      "href": "https://www.purduestack.org/projects",
+      "label": "Project archive"
+    },
+    "terms": [
+      {
+        "term": "Fall 2026",
+        "name": "Anu",
+        "description": "We built a cloud dashboard so growers could check on their container farms remotely and get real-time alerts by email or text."
+      },
+      {
+        "term": "Spring 2026",
+        "name": "The Peer Network",
+        "href": "#peer-network",
+        "description": "I worked on the mobile app that matches people with peer counselors."
+      },
+      {
+        "term": "Fall 2025",
+        "name": "Professor Xiaotao Yang",
+        "role": "Full-Stack Developer",
+        "description": "We built an interactive desktop app for exploring seismic and geospatial data. I worked on the Electron interface and added Fourier series analysis to SeisGo, the Python package behind it. The lab cut analysis time by 34% compared with its Jupyter workflow."
+      }
     ]
   },
   {
     "organization": "Stesso AI",
     "role": "Undergraduate AI Researcher",
     "dates": "May — Aug 2026",
-    "category": "Research",
     "paragraphsHtml": [
-      "I built a search tool for <strong>1,663 instructional clips from 250 videos</strong>. We ran blind tests to compare TF-IDF with matching on actions, objects, tools and supplies, then tried both together."
+      "I built a search tool for 1,663 instructional clips from 250 videos. We ran blind tests to see when matching the tools and actions in a clip worked better than matching keywords."
     ],
     "details": {
-      "summary": "Image classification and video generation",
-      "bodyHtml": "My OpenCV and PyTorch classifier sorted home inspection photos by repair type with 83% test accuracy on Kaggle data. I also cut token use in a video generation workflow by 16% while maintaining output quality."
+      "summary": "Other work",
+      "bodyHtml": "I trained an image classifier to sort home inspection photos by repair type. It reached 83% test accuracy on data from Kaggle. I also reduced token use by 16% in our video generation pipeline."
     }
   },
   {
     "organization": "University of Pennsylvania",
     "role": "Research Intern · Perelman School of Medicine",
     "dates": "Jun 2024 — Aug 2025",
-    "category": "Research",
     "paragraphsHtml": [
-      "In Professor Chamith Rajapakse’s lab, I analyzed more than 500,000 emergency room visits over 20 years. I trained a neural network to estimate fracture risk from movement and environmental data."
+      "In Professor Chamith Rajapakse’s lab, I analyzed 20 years of data from over 500,000 ER visits. I trained a neural network to estimate fracture risk from movement and environmental data."
     ],
     "details": {
-      "summary": "Mobility tracking & poster",
-      "bodyHtml": "I built an Arduino mobility tracker for physical therapy assessments and coauthored a poster accepted for the 2025 New England ACSM conference."
+      "summary": "Mobility tracker",
+      "bodyHtml": "I built an Arduino device to track movement during physical therapy assessments and coauthored a poster accepted for the 2025 New England ACSM conference."
     }
   }
 ]

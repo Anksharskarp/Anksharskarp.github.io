@@ -66,6 +66,10 @@ test("homepage section order and mobile anchors agree with navigation", async ({
     const section = await page.locator(`#${name.toLowerCase()}`).boundingBox(),
       header = await page.locator(".site-header").boundingBox();
     expect(section.y).toBeGreaterThanOrEqual(header.height);
+    await expect(page.getByRole("link", { name, exact: true })).toHaveAttribute(
+      "aria-current",
+      "location",
+    );
   }
   await page.goto("/#education");
   await expect(page).toHaveURL(/#about$/);
@@ -466,4 +470,49 @@ test("board layers lift and return to their footprints", async ({ page }) => {
   await expect
     .poll(async () => first.equals(await canvas.screenshot()))
     .toBe(true);
+});
+
+test("semester projects connect to ongoing work and the call article", async ({ page }) => {
+  await skipBoot(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/#purdue-stack");
+  const terms = page.locator("#purdue-stack dt");
+  await expect(terms).toHaveText([
+    "Anu Fall 2026",
+    "The Peer Network Spring 2026",
+    "Professor Xiaotao Yang Fall 2025",
+  ]);
+  await expect(page.locator("#purdue-stack .role")).toHaveText("Full-Stack Developer");
+  await terms.getByRole("link").click();
+  await expect(page).toHaveURL(/#peer-network$/);
+  await expect(page.locator("#peer-network .experience-date")).toHaveText(
+    "Spring 2026 — Present",
+  );
+  await page.locator("#peer-network summary").click();
+  await page.locator("#peer-network details a").click();
+  await expect(page).toHaveURL(/keeping-a-call-alive\/$/);
+  const contents = page.locator(".article-toc");
+  await expect(contents.locator("ol")).toBeHidden();
+  await contents.locator("summary").click();
+  await contents.getByRole("link", { name: "Hanging up" }).click();
+  await expect(page).toHaveURL(/#one-exit$/);
+  await page.locator(".article-links a").last().click();
+  await expect(page.locator("h1")).toHaveText("Euler’s method");
+});
+
+test("mobile search and reset share a row above the semester filters", async ({ page }) => {
+  await skipBoot(page);
+  await page.goto("/classes/");
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    const search = await page.getByRole("searchbox").boundingBox();
+    const reset = await page.getByRole("button", { name: "Clear" }).boundingBox();
+    expect(search.x + search.width).toBeLessThan(reset.x);
+    expect(Math.abs(search.y - reset.y)).toBeLessThan(1);
+    await page.getByLabel("Semester").selectOption("Spring 2026");
+    await expect(page.locator(".semester:visible")).toHaveCount(1);
+    await page.getByRole("button", { name: "Clear" }).click();
+    await expect(page.locator(".semester:visible")).toHaveCount(4);
+  }
 });

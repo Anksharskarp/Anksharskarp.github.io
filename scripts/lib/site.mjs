@@ -35,6 +35,11 @@ export function renderSite(root) {
     0,
     posts.findIndex((p) => p.featured),
   );
+  const homeValues = {
+    ...site,
+    latestSlug: posts[0].slug,
+    latestTitle: posts[0].title,
+  };
   const parts = Object.fromEntries(
     ["hero", "about", "contact", "terminal"].map((name) => [
       name,
@@ -42,7 +47,7 @@ export function renderSite(root) {
         root,
         `partials/${name}`,
         Object.fromEntries(
-          Object.entries(site).map(([key, value]) => [key, e(value)]),
+          Object.entries(homeValues).map(([key, value]) => [key, e(value)]),
         ),
       ),
     ]),
@@ -94,13 +99,13 @@ export function renderSite(root) {
     "blog/index.html",
     page(root, site, {
       title: `Blog — ${site.name}`,
-      description: `Notes by ${site.name} on sensors, numerical methods, search and mobile development.`,
+      description: `Notes by ${site.name} on sensors, numerical methods and mobile development.`,
       prefix: "../",
       blog: true,
       body: `<header class="blog-header"><a class="back-link" href="../">← Back to portfolio</a><h1>Blog</h1></header><section class="blog-list" aria-label="Articles">${posts.map((p) => postCard(p)).join("\n")}</section>`,
     }),
   );
-  for (const post of posts) {
+  for (const [index, post] of posts.entries()) {
     const source = readFileSync(
       join(root, "content/posts", `${post.slug}.html`),
       "utf8",
@@ -121,7 +126,24 @@ export function renderSite(root) {
           .replace(/\s+/g, " ")
           .trim(),
       }));
-    const article = `<header class="article-header"><a class="back-link" href="../">← All articles</a><p class="eyebrow">${e(post.context)}</p><h1>${e(post.title)}</h1><p class="article-deck">${e(post.deck)}</p><div class="article-meta"><span>${e(site.name)}</span><time datetime="${e(post.date)}">${dateLabel(post.date)}</time><span>${e(post.readMinutes)} min read</span></div></header><div class="article-layout"><aside class="article-toc"><nav aria-label="On this page"><h2>In this article</h2><ol>${toc.map((item) => `<li><a href="#${e(item.id)}">${e(item.label)}</a></li>`).join("")}</ol></nav></aside><article class="article-body" aria-label="Article content" data-example="${e(post.example || "")}">${body}<a class="text-link" href="../">← All articles</a></article></div>`;
+    const next = posts[index + 1] ?? posts[index - 1];
+    const article = template(root, "article", {
+      title: e(post.title),
+      context: e(post.context),
+      deck: e(post.deck),
+      author: e(site.name),
+      date: e(post.date),
+      dateLabel: dateLabel(post.date),
+      minutes: post.readMinutes,
+      toc: toc.map(({ id, label }) =>
+        `<li><a href="#${e(id)}">${e(label)}</a></li>`
+      ).join(""),
+      example: e(post.example || ""),
+      body,
+      adjacent: next
+        ? `<a href="../${next.slug}/">${e(next.title)} <span aria-hidden="true">→</span></a>`
+        : "",
+    });
     output.set(
       `blog/${post.slug}/index.html`,
       page(root, site, {
@@ -161,7 +183,7 @@ export function renderSite(root) {
   output.set(
     "classes/index.html",
     page(root, site, {
-      title: `Class explorer — ${site.name}`,
+      title: `Classes — ${site.name}`,
       description:
         "Browse my Purdue coursework by semester or subject and see related projects.",
       prefix: "../",

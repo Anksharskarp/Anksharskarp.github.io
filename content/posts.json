@@ -3,7 +3,7 @@
     "slug": "timing-a-pendulum",
     "title": "Timing a pendulum",
     "description": "Why Sensor Atlas counts nine cycles in a recording of ten swings.",
-    "deck": "Two ways to measure a period from the same gyroscope recording.",
+    "deck": "A twelve-second recording, ten swings and nine measured cycles.",
     "date": "2026-12-23",
     "readMinutes": 4,
     "context": "Sensor Atlas Core",
@@ -18,7 +18,7 @@
     "slug": "plotting-sensor-data",
     "title": "Plotting sensor data",
     "description": "How I draw a live trace in React Native without losing brief spikes.",
-    "deck": "How the React Native panel draws a live signal and keeps the original samples for measurements.",
+    "deck": "A tap on a desk lasts just long enough for a phone to pick it up. It’s surprisingly easy to lose it on the way to the screen.",
     "date": "2026-12-23",
     "readMinutes": 5,
     "context": "Sensor Atlas React Native",
@@ -32,7 +32,7 @@
     "slug": "gaps-in-a-recording",
     "title": "Gaps in a recording",
     "description": "What a flow meter can tell you about ten missing seconds.",
-    "deck": "A small example from Sensor Atlas on what to do when a sensor stops reporting.",
+    "deck": "A flow meter goes quiet for ten seconds. How much water went through?",
     "date": "2026-12-20",
     "readMinutes": 2,
     "context": "Sensor Atlas",
@@ -46,7 +46,7 @@
     "slug": "euler-spiral",
     "title": "Euler’s method",
     "description": "A circle makes a useful test case for the differential equations plotter.",
-    "deck": "An undamped spring should keep the same amplitude. One step of the solver is enough to see why it grows.",
+    "deck": "An undamped spring should trace a circle. With Euler’s method, I get a spiral.",
     "date": "2026-09-08",
     "readMinutes": 2,
     "context": "Differential equations",
@@ -60,45 +60,15 @@
     "slug": "keeping-a-call-alive",
     "title": "Video calls and session expiry",
     "pageTitle": "Video calls and session expiry — William Zhang",
-    "description": "How The Peer Network’s app handles native video, expired API sessions, and navigation when a call ends.",
-    "deck": "How I worked with native video events, API session timers, and navigation in The Peer Network’s mobile app during summer 2026.",
+    "description": "What happens when a login expires halfway through a video call.",
+    "deck": "A video call can last an hour without a single tap on the screen. That looks a lot like an idle user.",
     "date": "2026-09-07",
-    "readMinutes": 10,
-    "context": "The Peer Network · Summer 2026",
+    "readMinutes": 5,
+    "context": "The Peer Network",
     "topics": [
       "React Native",
       "Native video",
       "Session lifecycle"
-    ],
-    "toc": [
-      {
-        "id": "two-lifecycles",
-        "label": "01 · Two lifecycles"
-      },
-      {
-        "id": "native-boundary",
-        "label": "02 · The native boundary"
-      },
-      {
-        "id": "three-clocks",
-        "label": "03 · Session timers"
-      },
-      {
-        "id": "one-exit",
-        "label": "04 · Call exits"
-      },
-      {
-        "id": "late-responses",
-        "label": "05 · Late responses"
-      },
-      {
-        "id": "verification",
-        "label": "06 · What to verify"
-      },
-      {
-        "id": "references",
-        "label": "References"
-      }
     ]
   }
 ]

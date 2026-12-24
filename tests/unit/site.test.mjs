@@ -227,3 +227,15 @@ test("article examples agree with the published Sensor Atlas package", () => {
   assert.equal((comparison.match(/data-peak="8"/g) || []).length, 11);
   assert.equal((comparison.match(/data-peak="0"/g) || []).length, 9);
 });
+
+test("semester projects escape names and reject unsafe links", (t) => {
+  const folder = fixture(t);
+  const entries = json(folder, "experience");
+  const project = entries.find((entry) => entry.terms).terms[0];
+  project.name = "R&D <Test>";
+  save(folder, "experience", entries);
+  assert(renderSite(folder).get("index.html").includes("R&amp;D &lt;Test&gt;"));
+  project.href = "javascript:alert(1)";
+  save(folder, "experience", entries);
+  assert.throws(() => renderSite(folder), /Unsupported link/);
+});
