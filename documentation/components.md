@@ -43,6 +43,15 @@ reduced-motion, and session-storage behavior. The intro normally closes 1.65 sec
 after opening; separate fail-safes release the page if setup stalls. A late document
 load cannot reopen an intro whose initial fail-safe has already expired.
 
+The homepage offers the flow meter and a pendulum replay in one place.
+`scripts/lib/sensors.mjs` generates the pendulum trace and pulse comparison
+from the same npm package used in the articles. All samples are synthetic.
+Playback only starts on request and pauses when the trace leaves the screen.
+
+`assets/js/article.js` tracks reading position, highlights the current section
+and adds a copy button to each code sample when the Clipboard API is available.
+Article text and the contents list remain ordinary HTML.
+
 The class explorer loads `assets/js/classes.js` to filter the generated
 semester lists in place. The Euler article loads `assets/js/spiral-example.js`
 and uses the same solver as the plotter. Both measurement examples have

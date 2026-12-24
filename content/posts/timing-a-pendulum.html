@@ -1,0 +1,141 @@
+<p>
+  The sample recording I ship with Sensor Atlas starts at a positive peak, runs
+  through ten full swings and ends at a positive peak. Feed it to
+  <code>measurePeriod</code> and it reports nine cycles.
+</p>
+<p>
+  It’s tempting to fix that with a <code>+ 1</code>. Try it and the period drops
+  from 1.20 seconds to 1.08. The interesting part is which 1.2 seconds
+  disappeared.
+</p>
+
+<h2 id="recording">One recording, two stopwatches</h2>
+<p>
+  I published
+  <a href="https://www.npmjs.com/package/@anksharskarp/sensor-atlas-core"
+    >@anksharskarp/sensor-atlas-core</a
+  >
+  so I could run the same measurement on a phone and in a Node test. The package
+  includes a model gyroscope run. It’s a cosine with a peak angular velocity of
+  2 rad/s, sampled 50 times a second. The extra sample at the end brings the
+  count to 601.
+</p>
+<pre
+  tabindex="0"
+  aria-label="Install Sensor Atlas Core"
+><code>npm install @anksharskarp/sensor-atlas-core@0.1.0-alpha.2</code></pre>
+<p>
+  Save this as <code>period.mjs</code> and run <code>node period.mjs</code>.
+</p>
+<pre tabindex="0" aria-label="Measure the model recording"><code>import {
+  createPendulumRun, measurePeriod
+} from "@anksharskarp/sensor-atlas-core";
+
+const { rotation } = createPendulumRun().samples;
+const result = measurePeriod(rotation, { segment: 0 });
+if (!result) throw new Error("Too few complete cycles");
+
+const { crossings, cycles, periodSeconds } = result;
+console.log(rotation.length, crossings.length, cycles);
+console.log(crossings.map(t =&gt; t.toFixed(3)));
+console.log(periodSeconds.toFixed(3));</code></pre>
+<p>
+  My first stopwatch starts at the peak at 0 seconds and stops at the peak at
+  12. There are eleven positive peaks if you count both ends. Ten intervals,
+  twelve seconds, 1.2 seconds each.
+</p>
+{{example}}
+<p>
+  The little squares mark where the second stopwatch ticks. Each one is a rising
+  crossing of the estimated midline. The first tick comes at about 0.902 seconds
+  and the last at 11.702. That leaves 10.8 seconds between ten ticks. Divide by
+  nine and you get the same 1.2 seconds.
+</p>
+<p>
+  The missing time is in two pieces, one before the first tick and one after the
+  last. It happens to add up to a whole period because I chose exactly twelve
+  seconds for the model. I don’t get to pick where a real recording starts in
+  the swing.
+</p>
+
+<h2 id="midline">Why the first tick is a little late</h2>
+<p>
+  If you worked it out from the cosine, you probably got 0.900 seconds for the
+  first rising zero crossing. That’s a real difference. The package estimates
+  the center of the signal from the readings you give it.
+</p>
+<p>
+  Take the 5th and 95th percentile values, then split the difference. This puts
+  less weight on a single hard knock than using the minimum and maximum. In this
+  particular run the high end gets an extra sample because both endpoints are
+  positive peaks. The estimated center lands at about 0.0164 rad/s. The trace
+  takes another 1.6 milliseconds to get there.
+</p>
+<pre
+  tabindex="0"
+  aria-label="Interpolate the time of a crossing"
+><code>function crossingTime(a, b, level) {
+  const fraction = (level - a.value) / (b.value - a.value);
+  return a.t + fraction * (b.t - a.t);
+}</code></pre>
+<p>
+  Here <code>a</code> and <code>b</code> bracket the level on the way up. The
+  samples are 20 milliseconds apart. Interpolation gives me a time between them,
+  with the assumption that the signal followed a straight line for that short
+  stretch. Printing three decimal places doesn’t give my phone a millisecond
+  clock.
+</p>
+
+<h2 id="noise">Counting a shaky crossing once</h2>
+<p>
+  Imagine the signal goes just above the line, drops below it for one sample,
+  then keeps going up. A sign check would count two swings a few milliseconds
+  apart.
+</p>
+<p>
+  I use a band on either side of the center, each side 20% of the estimated
+  amplitude. The signal has to get below the lower edge to arm the counter. On
+  the way up I save a candidate time at the midline. Reaching the upper edge
+  confirms it. Falling all the way back to the lower edge cancels it.
+</p>
+<p>
+  That distinction matters. If I timed the upper edge itself, a swing with a
+  smaller amplitude could cross it later even if the pendulum kept the same
+  rhythm.
+</p>
+
+<h2 id="short-runs">Where I stop trusting the average</h2>
+<p>
+  Try a shorter selection. With this fixture, the first three seconds contain
+  two rising crossings. One interval is all you get.
+</p>
+<pre
+  tabindex="0"
+  aria-label="Check a selection with too few crossings"
+><code>const short = rotation.filter(sample =&gt; sample.t &lt;= 3);
+console.log(measurePeriod(short, { segment: 0 })); // null</code></pre>
+<p>
+  The function requires at least three crossings. I also keep a disconnect or
+  clock reset in a separate segment. Otherwise a pause while the sensor
+  reconnects can look like one very slow swing.
+</p>
+<p>
+  On a phone I look at the shortest and longest cycles before the average. If
+  one is nearly twice as long as the others, I go back to that part of the trace
+  and look for a missed crossing. For a quiet sensor I set
+  <code>minimumAmplitude</code> using a recording at rest. A tiny bit of
+  periodic noise can have a surprisingly consistent period.
+</p>
+<p>
+  You can
+  <a
+    href="https://anksharskarp.github.io/device-sensor-atlas/experiments/ten-swings/"
+    >place the two cursors yourself</a
+  >
+  or
+  <a
+    href="https://github.com/Anksharskarp/device-sensor-atlas/blob/main/packages/core/src/oscillation.ts"
+    >read the counter</a
+  >. The <a href="../plotting-sensor-data/">React Native plot</a> has its own
+  way of thinning out points. The counter always gets the original samples.
+</p>

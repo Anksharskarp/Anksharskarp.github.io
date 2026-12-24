@@ -1,0 +1,64 @@
+<figure class="pendulum" data-samples="{{samples}}">
+  <figcaption>Model gyroscope <span>50 Hz · 12 s</span></figcaption>
+  <div class="pendulum-meter">
+    <svg
+      viewBox="-64 -8 128 110"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+    >
+      <path
+        d="M-45 0H45 M0 0V96 M-32 78Q0 92 32 78"
+        stroke="var(--edge)"
+        stroke-dasharray="2 4"
+      />
+      <path d="M-18 0H18" stroke-width="2" />
+      <g data-arm>
+        <path d="M0 0V84" stroke-width="1.6" />
+        <rect x="-8" y="72" width="16" height="25" fill="currentColor" />
+        <path d="M-3 93H3" stroke="var(--page)" />
+      </g>
+      <rect x="-3" y="-3" width="6" height="6" fill="currentColor" />
+    </svg>
+    <div>
+      <p><span data-rate>+2.00</span> rad/s</p>
+      <span>{{cycles}} cycles · {{period}} s</span>
+    </div>
+  </div>
+  <svg class="signal" viewBox="0 0 500 128" aria-hidden="true">
+    <path
+      d="M10 16H490 M10 64H490 M10 112H490"
+      stroke="var(--edge)"
+      stroke-dasharray="2 4"
+    />
+    <polyline
+      points="{{points}}"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+    />
+    <g fill="currentColor">{{ticks}}</g>
+    <path data-cursor d="M10 4V124" stroke="currentColor" stroke-width="1.5" />
+    <circle
+      data-marker
+      cx="10"
+      cy="16"
+      r="5"
+      fill="var(--page)"
+      stroke="currentColor"
+      stroke-width="2"
+    />
+  </svg>
+  <div class="replay-controls" hidden>
+    <button type="button" class="pixel-button secondary">Play</button>
+    <input
+      type="range"
+      aria-label="Recording time in seconds"
+      min="0"
+      max="12"
+      value="0"
+      step="0.02"
+    />
+    <span data-time>0.00 s</span>
+  </div>
+</figure>

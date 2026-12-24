@@ -1,0 +1,170 @@
+<p>
+  Say I record a tap on the desk. The phone catches it, I save the run, and the
+  biggest reading in the file is 8. On the screen I get a flat line.
+</p>
+<p>
+  Here’s a small way to reproduce that problem. Put a single high reading at
+  index 43 in a hundred samples. Keep every tenth sample for the plot. You’ll
+  draw 40 and 50 and miss the only part I cared about.
+</p>
+
+<h2 id="columns">What fits in a column</h2>
+<p>
+  I published
+  <a
+    href="https://www.npmjs.com/package/@anksharskarp/sensor-atlas-react-native"
+    >@anksharskarp/sensor-atlas-react-native</a
+  >
+  with a component called <code>TracePlot</code>. It draws an SVG polyline. The
+  part that took some care was deciding which points to send to it.
+</p>
+{{example}}
+<p>
+  Both lines use the same hundred readings. Move the tap from sample 43 to 40.
+  Now taking every tenth point looks fine. Move it one sample to the right and
+  it’s gone again.
+</p>
+<p>
+  In the panel I divide the visible time range into columns using the measured
+  layout width. The example uses just ten columns to make the effect easy to
+  see. For each occupied column I keep the first reading, the low and high, and
+  the last reading. A reading that plays more than one part goes in once.
+</p>
+<pre
+  tabindex="0"
+  aria-label="Reproduce the missing reading with Sensor Atlas Core"
+><code>import { traceEnvelope } from "@anksharskarp/sensor-atlas-core";
+
+const readings = Array.from({ length: 100 }, (_, i) =&gt; ({
+  segment: 0, t: i / 100, value: i === 43 ? 8 : 0
+}));
+
+const stride = readings.filter((_, i) =&gt; i % 10 === 0);
+const plot = traceEnvelope(readings, 0, 0, 1, 10);
+const peak = points =&gt; Math.max(...points.map(p =&gt; p.value));
+
+console.log(peak(stride), peak(plot)); // 0 8</code></pre>
+<p>
+  The order matters too. If a high point comes before a low point in the same
+  column, drawing the low first invents a dip before the tap. The envelope emits
+  them in timestamp order. For a width of 320 columns the line has at most 1,280
+  points. It can still lose detail between extrema, so I wouldn’t use that line
+  to measure a pulse width.
+</p>
+
+<h2 id="clock">Two clocks in one screen</h2>
+<p>
+  My gyroscope sends readings on its own schedule. React needs a new picture
+  often enough to follow the motion. I don’t want to put the whole recording
+  into component state every time a sample arrives.
+</p>
+<p>
+  The source writes directly to an instrument from
+  <a href="../timing-a-pendulum/">Sensor Atlas Core</a>. Each write updates its
+  revision. In the React Native package, <code>useInstrumentRevision</code>
+  checks that revision every 100 milliseconds with
+  <code>useSyncExternalStore</code>. An unchanged revision leaves the snapshot
+  alone. At 50 Hz, about five samples can arrive between checks. They keep the
+  times the source gave them.
+</p>
+<p>
+  For the alpha release I used React 19.3 and React Native 0.88.1. Here’s the
+  install command for an existing app and a small screen with the sensor
+  subscription passed in.
+</p>
+<pre
+  tabindex="0"
+  aria-label="Install the two packages and SVG renderer"
+><code>npm install @anksharskarp/sensor-atlas-core@0.1.0-alpha.2 \
+  @anksharskarp/sensor-atlas-react-native@0.1.0-alpha.2 \
+  react-native-svg@15.16.0</code></pre>
+<pre
+  tabindex="0"
+  aria-label="Connect a gyroscope subscription to a React Native panel"
+><code>import { useEffect, useState } from "react";
+import { createInstrument } from "@anksharskarp/sensor-atlas-core";
+import { InstrumentPanel } from "@anksharskarp/sensor-atlas-react-native";
+
+type Subscribe = (
+  send: (seconds: number, radPerSec: number) =&gt; void
+) =&gt; () =&gt; void;
+
+export function Gyroscope({ subscribe }: { subscribe: Subscribe }) {
+  const [lab] = useState(() =&gt; createInstrument({
+    channels: {
+      z: { quantity: "angularVelocity", unit: "rad/s", clock: "phone" }
+    }
+  }));
+
+  useEffect(() =&gt; {
+    const detach = subscribe((t, value) =&gt; {
+      lab.write("z", { t, value });
+    });
+    return () =&gt; {
+      detach();
+      lab.gap("z");
+      if (lab.collecting) lab.stop();
+    };
+  }, [lab, subscribe]);
+
+  return &lt;InstrumentPanel instrument={lab} analysis="period" /&gt;;
+}</code></pre>
+<p>
+  The parent handles permission and supplies a stable <code>subscribe</code>
+  function. It should pass elapsed seconds from the sensor clock. If the source
+  gives you milliseconds, divide by 1,000 once at that boundary. Using the time
+  the callback ran would make a batch of readings look like they all arrived at
+  once.
+</p>
+<p>
+  There’s a less obvious reason to keep the subscription stable. If the parent
+  creates a new function on every render, React runs the cleanup again. In this
+  screen that marks a gap and stops any open recording.
+</p>
+
+<h2 id="freeze">What Freeze plot keeps</h2>
+<p>
+  The live plot shows the last 15 seconds of available history. Core’s default
+  history holds 4,096 readings per channel. At 50 Hz that’s plenty. At 500 Hz
+  it’s only about eight seconds. Making the plot wider won’t bring the older
+  readings back.
+</p>
+<p>
+  Tap <strong>Freeze plot</strong> and the panel holds a snapshot of that
+  history. The meter can still change. If you’re collecting, new samples keep
+  going into the run until you stop or hit a limit. A frozen trace and a moving
+  meter are a useful pair when you’re trying to find the bump you just saw.
+</p>
+<p>
+  <strong>Inspect last run</strong> opens the completed capture instead. It has
+  its own limit, 250,000 samples by default across all the channels. That’s a
+  different budget from the rolling history.
+</p>
+
+<h2 id="cursor">What a tap selects</h2>
+<p>
+  When I drag a cursor, the plot converts the horizontal position back to a
+  time. The inspector looks up the nearest original reading in that segment.
+  Both cursor endpoints are included, even if I put B before A. A custom report
+  gets that slice in time order.
+</p>
+<p>
+  That’s the check I’d make with the desk tap. Freeze the plot, move the cursor
+  to the spike and step one sample left and right. In the example the three
+  values should be 0, 8, 0. Turn the phone sideways and the number of points
+  drawn can change. Those three values should stay put.
+</p>
+<p>
+  <a
+    href="https://github.com/Anksharskarp/device-sensor-atlas/blob/main/packages/react-native/src/TracePlot.tsx"
+    >TracePlot</a
+  >
+  handles drawing and touch input.
+  <a
+    href="https://github.com/Anksharskarp/device-sensor-atlas/blob/main/packages/react-native/src/RunInspector.tsx"
+    >RunInspector</a
+  >
+  handles the selection. For an example of a report I’d put between the cursors,
+  here’s
+  <a href="../gaps-in-a-recording/">a flow meter with ten seconds missing</a>.
+</p>

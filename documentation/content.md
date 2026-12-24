@@ -89,9 +89,12 @@ The larger featured project has a different diagram layout and lives in
    `blog/<slug>/`.
 5. Run `npm run check`, then commit the source and generated public files.
 
-To embed one of the shared examples, set `example` to `flow` or `spiral`
+To embed one of the shared examples, set `example` to `flow`, `spiral`, `pendulum` or `pulse`
 in the post metadata and place `{{example}}` once in the article body.
-The site renderer includes its initial plot and loads its browser module.
+The site renderer includes the initial plot. `assets/js/article.js` loads
+the matching example module. The pendulum and pulse comparison use the pinned
+npm release of Sensor Atlas Core during generation. Check article snippets
+and expected measurements when updating that dependency.
 
 `pageTitle` is optional. Article assets can be placed under `assets/`; use
 `../../assets/...` links from the article body. The article body is trusted authored

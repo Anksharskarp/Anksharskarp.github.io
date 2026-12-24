@@ -40,6 +40,8 @@ test("the existing site renders with its public URLs and links intact", () => {
     [
       "index.html",
       "blog/index.html",
+      "blog/timing-a-pendulum/index.html",
+      "blog/plotting-sensor-data/index.html",
       "blog/gaps-in-a-recording/index.html",
       "blog/euler-spiral/index.html",
       "blog/keeping-a-call-alive/index.html",
@@ -47,7 +49,7 @@ test("the existing site renders with its public URLs and links intact", () => {
       "classes/index.html",
     ],
   );
-  assert.equal(validateSite(root, pages).pages, 7);
+  assert.equal(validateSite(root, pages).pages, 9);
   const home = pages.get("index.html");
   for (const fact of [
     "Undergraduate AI Researcher",
@@ -211,4 +213,17 @@ test("the sample flow integral only covers intervals within the chosen limit", (
     assert.equal(result.seconds, seconds);
     assert(Math.abs(result.litres - volume) < 1e-10);
   }
+});
+
+test("article examples agree with the published Sensor Atlas package", () => {
+  const pages = renderSite(root);
+  const timing = pages.get("blog/timing-a-pendulum/index.html");
+  assert.match(timing, /9 cycles · 1\.20 s/);
+  assert.equal(
+    timing.match(/data-samples="([^"]+)"/)[1].split(",").length,
+    601,
+  );
+  const comparison = pages.get("blog/plotting-sensor-data/index.html");
+  assert.equal((comparison.match(/data-peak="8"/g) || []).length, 11);
+  assert.equal((comparison.match(/data-peak="0"/g) || []).length, 9);
 });

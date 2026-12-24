@@ -1,0 +1,29 @@
+<figure class="measurement pulse">
+  <figcaption>
+    Every tenth sample <span>Peak <span data-peak-value>0</span></span>
+  </figcaption>
+  <svg viewBox="0 0 400 60" aria-hidden="true">
+    <defs>
+      <pattern
+        id="pulse-columns"
+        width="40"
+        height="60"
+        patternUnits="userSpaceOnUse"
+      >
+        <path d="M0 0V60" stroke="var(--edge)" stroke-dasharray="2 3" />
+      </pattern>
+    </defs>
+    <rect width="400" height="60" fill="url(#pulse-columns)" />
+    <g fill="none" stroke="currentColor" stroke-width="2">{{strides}}</g>
+  </svg>
+  <div class="pulse-caption">Envelope <span>Peak 8</span></div>
+  <svg viewBox="0 0 400 60" aria-hidden="true">
+    <rect width="400" height="60" fill="url(#pulse-columns)" />
+    <g fill="none" stroke="currentColor" stroke-width="2">{{envelopes}}</g>
+  </svg>
+  <label hidden
+    >Tap index
+    <input type="range" id="tap" min="40" max="49" value="43" />
+    <span data-index>43</span>
+  </label>
+</figure>

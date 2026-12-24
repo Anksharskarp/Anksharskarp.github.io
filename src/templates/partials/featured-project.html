@@ -3,22 +3,22 @@
     <p class="eyebrow">React Native / TypeScript</p>
     <h3>Sensor Atlas</h3>
     <p>
-      I built a React Native SDK for taking measurements with a phone. In Pocket
-      Lab, you can time a pendulum with the gyroscope and replay the same swing
-      sample by sample.
+      I wanted to time a pendulum with my phone. That turned into two npm
+      packages and an app called Pocket Lab.
     </p>
     <p>
-      The SDK also works with external sensors. In this example a flow sensor
-      misses ten seconds of data. At a four-second cutoff, the calculation skips
-      that stretch.
+      <a href="blog/timing-a-pendulum/">Core</a> records the readings and
+      measures the time between swings. The
+      <a href="blog/plotting-sensor-data/">React Native panel</a>
+      lets me freeze a plot, move a cursor a single sample at a time, and keep
+      collecting samples.
     </p>
     <div class="inline-links">
       <a
         class="text-link"
         href="https://anksharskarp.github.io/device-sensor-atlas/"
-        >Try the demo ↗</a
+        >Open Sensor Atlas ↗</a
       >
-      <a class="text-link" href="blog/gaps-in-a-recording/">Read the note →</a>
       <a
         class="text-link"
         href="https://github.com/Anksharskarp/device-sensor-atlas"
@@ -26,5 +26,26 @@
       >
     </div>
   </div>
-  {{flow}}
+  <div class="experiments">
+    <div
+      class="experiment-switch"
+      role="group"
+      aria-label="Sensor examples"
+      hidden
+    >
+      <button aria-controls="pendulum-run" aria-pressed="true" type="button">
+        Pendulum
+      </button>
+      <button aria-controls="flow-run" aria-pressed="false" type="button">
+        Flow meter
+      </button>
+    </div>
+    <div id="pendulum-run">{{pendulum}}</div>
+    <div id="flow-run">
+      {{flow}}
+      <a class="text-link" href="blog/gaps-in-a-recording/"
+        >Why the gap matters →</a
+      >
+    </div>
+  </div>
 </article>

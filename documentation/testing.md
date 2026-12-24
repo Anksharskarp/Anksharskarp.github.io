@@ -42,12 +42,13 @@ describes the numerical test contract.
 
 Browser tests cover:
 
-- All eight pages at seven widths from 320 to 1440 pixels.
+- All nine pages at seven widths from 320 to 1440 pixels.
 - Class filters, clearing an empty result, course links, example sliders, and
   static course and measurement fallbacks.
 - Homepage source order, section numbering, shared navigation order, mobile and
   legacy anchors, terminal history, and invalid commands.
-- Model rotation, reset, selection, keyboard input, context-loss fallback, and
+- Pendulum replay, switching examples, pulse sampling, copying code and reading position.
+- Model rotation, layer separation, reset, selection, keyboard input, context-loss fallback, and
   failure to load the optional module.
 - Loading-screen skip/replay, once-per-tab behavior, and reduced motion.
 - Slow document loading, blocked storage, and unavailable modal dialogs.

@@ -17,7 +17,7 @@ Edit [CSS modules](../assets/css/modules/), not the generated
 [`site.css`](../assets/css/site.css). The cascade is defined in
 [`styles.mjs`](../scripts/lib/styles.mjs):
 
-`base → portfolio → article → theme → responsive → logic-board → classes → tools`
+`base → portfolio → article → theme → responsive → logic-board → classes → sensors → tools`
 
 [`base.css`](../assets/css/modules/base.css) defines the variables and baseline.
 [`theme.css`](../assets/css/modules/theme.css) supplies most of the final desktop
@@ -105,9 +105,9 @@ Font metrics can vary by operating system, so allow wrapping and flexible widths
 | Tools input and select | `13px/1.6`; `16px` at ≤560px |
 
 Page titles have different roles; there is no single global h1 size. The homepage
-hero uses `clamp(62px, 7.4vw, 96px)` on wide screens. The blog index uses `54px`,
-then `52px` at ≤760px and `44px` at ≤560px. Articles use
-`clamp(32px, 4vw, 48px)`, then `36px` at ≤760px and `30px` at ≤560px.
+hero uses `clamp(58px, 6.5vw, 80px)` on wide screens. The blog index uses `42px`,
+then `38px` at ≤760px and `34px` at ≤660px. Articles use
+`clamp(30px, 3.3vw, 40px)`, then `36px` at ≤760px and `30px` at ≤660px.
 Tools uses `clamp(30px, 3.4vw, 42px)`, then `32px` at ≤560px. All use weight `500`.
 Reuse the appropriate page pattern; a utility does not need the homepage's name
 scale. The hero's additional responsive sizes remain local to that component.
@@ -229,7 +229,13 @@ without interpreting the decoration. Do not add saturated accents, pill-shaped
 cards, glowing borders, frosted panels, ornamental gradients, or large promotional
 headings to a new page. These would change the approved theme.
 
-The loader is the deliberate animated exception: a short, skippable terminal
+Readers can play or scrub the pendulum recording, switch instruments and
+separate the board components. None of these runs on its own. Use short
+transitions for changes of page or state. The header stays in place between
+pages in browsers with native view transitions. Article progress appears as
+a thin rule below the header. Keep section links underlined when active.
+
+The loader is a short, skippable terminal
 introduction with stepped voxel/text animation, once per tab. Its normal display
 duration is 1.65 seconds; separate fail-safes release the page if setup stalls or
 fails. The animated progress is decorative, not a network-load measurement. Reuse it through

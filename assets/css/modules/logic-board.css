@@ -159,3 +159,18 @@
     display: none;
   }
 }
+.board-views button[data-board-view="explode"] {
+  flex: 0 0 72px;
+}
+.board-views button {
+  min-width: 26px;
+  padding-inline: 6px;
+}
+.board-views button[data-board-view="reset"] {
+  min-width: 46px;
+}
+@media (max-width: 365px) {
+  .board-views {
+    gap: 4px;
+  }
+}

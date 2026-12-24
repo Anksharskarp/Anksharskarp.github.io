@@ -17,6 +17,7 @@
     "three": "0.185.1"
   },
   "devDependencies": {
+    "@anksharskarp/sensor-atlas-core": "0.1.0-alpha.2",
     "@axe-core/playwright": "4.13.0",
     "@playwright/test": "1.63.0",
     "parse5": "8.0.1"

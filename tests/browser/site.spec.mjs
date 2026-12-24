@@ -5,6 +5,8 @@ const paths = [
   "/blog/",
   "/blog/keeping-a-call-alive/",
   "/blog/euler-spiral/",
+  "/blog/timing-a-pendulum/",
+  "/blog/plotting-sensor-data/",
   "/blog/gaps-in-a-recording/",
   "/tools/",
   "/classes/",
@@ -204,10 +206,10 @@ test("pages, article links, and diagram work with JavaScript disabled", async ({
   await expect(page.locator(".board-fallback")).toBeVisible();
   await expect(page.locator(".board-controls:visible")).toHaveCount(0);
   await page.getByRole("link", { name: "Blog", exact: true }).click();
-  await page.getByRole("link", { name: /Managing video calls/ }).click();
-  await expect(page.locator("h1")).toHaveText(
-    "Managing video calls and session expiry in React Native",
-  );
+  await page
+    .getByRole("link", { name: /Video calls and session expiry/ })
+    .click();
+  await expect(page.locator("h1")).toHaveText("Video calls and session expiry");
   await context.close();
 });
 test("desktop and mobile accessibility checks cover all pages", async ({
@@ -368,7 +370,9 @@ test("the flow example works with arrow keys in both locations", async ({
   await skipBoot(page);
   for (const path of ["/", "/blog/gaps-in-a-recording/"]) {
     await page.goto(path);
-    const slider = page.getByRole("slider");
+    if (path === "/")
+      await page.getByRole("button", { name: "Flow meter" }).click();
+    const slider = page.getByRole("slider", { name: "Maximum gap in seconds" });
     await expect(page.locator("#volume")).toContainText("0.600 L over 9 s");
     await slider.press("End");
     await expect(page.locator("#volume")).toContainText("1.350 L over 19 s");
@@ -399,4 +403,67 @@ test("reducing the Euler step limits drift in the oscillator example", async ({
   await expect(page.locator("#radius")).toContainText("3.29");
   await page.getByRole("slider").press("Home");
   await expect(page.locator("#radius")).toContainText("2.10");
+});
+
+test("pendulum playback, scrubbing and sensor selection", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const route of ["/", "/blog/timing-a-pendulum/"]) {
+    await page.goto(route);
+    const time = page.getByRole("slider", {
+      name: "Recording time in seconds",
+    });
+    await expect(time).toHaveValue("0");
+    await time.press("ArrowRight");
+    await expect(time).toHaveValue("0.02");
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await expect
+      .poll(async () => Number(await time.inputValue()))
+      .toBeGreaterThan(0.1);
+    await page.getByRole("button", { name: "Pause" }).click();
+    await time.press("End");
+    await expect(page.locator("[data-time]")).toHaveText("12.00 s");
+    await expect(page.locator("[data-rate]")).toHaveText("+2.00");
+    if (route === "/") {
+      await page.getByRole("button", { name: "Flow meter" }).click();
+      await expect(time).toBeHidden();
+      await page.getByRole("button", { name: "Pendulum", exact: true }).click();
+      await expect(time).toHaveValue("12");
+    }
+  }
+});
+
+test("pulse comparison and article reading aids", async ({ page, context }) => {
+  await skipBoot(page);
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/blog/plotting-sensor-data/");
+  const tap = page.getByRole("slider");
+  await expect(page.locator("[data-peak-value]")).toHaveText("0");
+  await tap.press("Home");
+  await expect(page.locator("[data-peak-value]")).toHaveText("8");
+  await tap.press("ArrowRight");
+  await expect(page.locator("[data-peak-value]")).toHaveText("0");
+  await expect(
+    page.locator(".pulse [data-tap='41'][display='inline']"),
+  ).toHaveCount(2);
+  await page.locator(".copy-code").first().click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
+    "traceEnvelope",
+  );
+  const link = page.getByRole("link", { name: "Two clocks in one screen" });
+  await link.click();
+  await expect(link).toHaveAttribute("aria-current", "location");
+});
+
+test("board layers lift and return to their footprints", async ({ page }) => {
+  await skipBoot(page);
+  await page.goto("/");
+  const canvas = page.locator(".board-viewport canvas");
+  const first = await canvas.screenshot();
+  await page.getByRole("button", { name: "Explode" }).click();
+  await page.waitForTimeout(550);
+  expect(first.equals(await canvas.screenshot())).toBe(false);
+  await page.getByRole("button", { name: "Assemble" }).click();
+  await expect
+    .poll(async () => first.equals(await canvas.screenshot()))
+    .toBe(true);
 });

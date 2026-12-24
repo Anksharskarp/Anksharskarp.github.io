@@ -38,14 +38,36 @@ export function mountViewer(root) {
   const raycaster = new THREE.Raycaster(),
     pointer = new THREE.Vector2();
   const label = root.querySelector("[data-board-description]");
+  const explode = root.querySelector('[data-board-view="explode"]');
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let separation = 0,
+    target = 0,
+    from = 0,
+    started = 0;
+  function setLayers(value) {
+    from = separation;
+    target = value;
+    started = performance.now();
+    explode.setAttribute("aria-pressed", String(Boolean(value)));
+    explode.textContent = value ? "Assemble" : "Explode";
+  }
   function render() {
     frame = 0;
     if (disposed || document.hidden) return;
     const width = stage.clientWidth,
       height = stage.clientHeight;
     if (!width || !height) return;
+    if (separation !== target) {
+      const t = reduced.matches
+        ? 1
+        : Math.min(1, (performance.now() - started) / 420);
+      separation =
+        t === 1 ? target : from + (target - from) * t * t * (3 - 2 * t);
+      model.separate(separation);
+      if (t < 1) requestRender();
+    }
     const aspect = width / height,
-      vertical = 5.9;
+      vertical = 5.9 + 0.45 * separation;
     camera.left = -vertical * aspect;
     camera.right = vertical * aspect;
     camera.top = vertical;
@@ -57,7 +79,11 @@ export function mountViewer(root) {
       18 * Math.cos(azimuth) * Math.cos(elevation),
     );
     camera.lookAt(0, 0, 0);
-    renderer.setSize(width, height, false);
+    if (
+      canvas.width !== Math.floor(width * renderer.getPixelRatio()) ||
+      canvas.height !== Math.floor(height * renderer.getPixelRatio())
+    )
+      renderer.setSize(width, height, false);
     renderer.render(scene, camera);
   }
   function requestRender() {
@@ -94,12 +120,33 @@ export function mountViewer(root) {
     if (action === "right") azimuth += 0.22;
     if (action === "up") elevation = Math.min(1.45, elevation + 0.13);
     if (action === "down") elevation = Math.max(0.4, elevation - 0.13);
+    if (action === "explode") setLayers(1 - target);
     if (action === "reset") {
+      setLayers(0);
       azimuth = 0.61;
       elevation = 0.88;
     }
     requestRender();
   }
+  function hitPart(event) {
+    const rect = canvas.getBoundingClientRect();
+    pointer.set(
+      ((event.clientX - rect.left) / rect.width) * 2 - 1,
+      1 - ((event.clientY - rect.top) / rect.height) * 2,
+    );
+    raycaster.setFromCamera(pointer, camera);
+    let object = raycaster
+      .intersectObject(model.board, true)
+      .find((hit) => hit.object.isMesh)?.object;
+    while (object && !object.userData.part) object = object.parent;
+    return object?.userData.part;
+  }
+  const caption = root.querySelector(".board-specification");
+  const original = caption.textContent;
+  const clearHover = () => {
+    caption.textContent = original;
+  };
+  canvas.addEventListener("pointerleave", clearHover, options);
   canvas.setAttribute("role", "img");
   canvas.setAttribute(
     "aria-label",
@@ -127,6 +174,7 @@ export function mountViewer(root) {
     "pointerdown",
     (event) => {
       if (!event.isPrimary || event.button !== 0) return;
+      clearHover();
       drag = { x: event.clientX, y: event.clientY, moved: false };
       canvas.setPointerCapture(event.pointerId);
     },
@@ -135,7 +183,14 @@ export function mountViewer(root) {
   canvas.addEventListener(
     "pointermove",
     (event) => {
-      if (!drag) return;
+      if (!drag) {
+        if (event.pointerType === "mouse") {
+          const part = hitPart(event);
+          const text = parts[part]?.name ?? original;
+          if (caption.textContent !== text) caption.textContent = text;
+        }
+        return;
+      }
       const dx = event.clientX - drag.x,
         dy = event.clientY - drag.y;
       if (Math.abs(dx) + Math.abs(dy) > 2) drag.moved = true;
@@ -151,15 +206,8 @@ export function mountViewer(root) {
     "pointerup",
     (event) => {
       if (drag && !drag.moved) {
-        const rect = canvas.getBoundingClientRect();
-        pointer.set(
-          ((event.clientX - rect.left) / rect.width) * 2 - 1,
-          (-(event.clientY - rect.top) / rect.height) * 2 + 1,
-        );
-        raycaster.setFromCamera(pointer, camera);
-        let object = raycaster.intersectObject(model.board, true)[0]?.object;
-        while (object && !object.userData.part) object = object.parent;
-        if (object) select(object.userData.part);
+        const part = hitPart(event);
+        if (part) select(part);
       }
       drag = null;
       if (canvas.hasPointerCapture(event.pointerId))
@@ -215,6 +263,7 @@ export function mountViewer(root) {
     canvas.remove();
   }
   function fallback() {
+    clearHover();
     dispose();
     root.dataset.boardState = "fallback";
     root.querySelectorAll(".board-controls").forEach((controls) => {

@@ -1,3 +1,4 @@
+import { pendulumExample, pulseExample } from "./sensors.mjs";
 import { spiralPlot } from "../../assets/js/components/spiral.js";
 import { flowPlot } from "../../assets/js/components/flow-plot.js";
 import { classExplorer } from "./courses.mjs";
@@ -48,6 +49,8 @@ export function renderSite(root) {
   );
   const flow = template(root, "partials/flow", { plot: flowPlot(4) });
   const examples = {
+    pendulum: pendulumExample(root),
+    pulse: pulseExample(root),
     flow,
     spiral: template(root, "partials/spiral", { plot: spiralPlot(0.1) }),
   };
@@ -57,7 +60,10 @@ export function renderSite(root) {
   ];
   const home = template(root, "home", {
     ...parts,
-    featuredProject: template(root, "partials/featured-project", { flow }),
+    featuredProject: template(root, "partials/featured-project", {
+      flow,
+      pendulum: examples.pendulum,
+    }),
     projects: projects.map(projectCard).join("\n"),
     experience: experience
       .map((entry) =>
@@ -91,7 +97,7 @@ export function renderSite(root) {
       description: `Notes by ${site.name} on sensors, numerical methods, search and mobile development.`,
       prefix: "../",
       blog: true,
-      body: `<header class="blog-header"><a class="back-link" href="../">← Back to portfolio</a><h1>Blog<span class="name-period">.</span></h1><p>Notes from my projects and classes.</p></header><section class="blog-list" aria-label="Articles">${posts.map((p) => postCard(p)).join("\n")}</section>`,
+      body: `<header class="blog-header"><a class="back-link" href="../">← Back to portfolio</a><h1>Blog</h1></header><section class="blog-list" aria-label="Articles">${posts.map((p) => postCard(p)).join("\n")}</section>`,
     }),
   );
   for (const post of posts) {
@@ -115,7 +121,7 @@ export function renderSite(root) {
           .replace(/\s+/g, " ")
           .trim(),
       }));
-    const article = `<header class="article-header"><a class="back-link" href="../">← All articles</a><p class="eyebrow">${e(post.context)}</p><h1>${e(post.title)}</h1><p class="article-deck">${e(post.deck)}</p><div class="article-meta"><span>${e(site.name)}</span><time datetime="${e(post.date)}">${dateLabel(post.date)}</time><span>${e(post.readMinutes)} min read</span></div></header><div class="article-layout"><aside class="article-toc"><nav aria-label="On this page"><h2>In this article</h2><ol>${toc.map((item) => `<li><a href="#${e(item.id)}">${e(item.label)}</a></li>`).join("")}</ol></nav></aside><article class="article-body" aria-label="Article content">${body}<a class="text-link" href="../">← All articles</a></article></div>`;
+    const article = `<header class="article-header"><a class="back-link" href="../">← All articles</a><p class="eyebrow">${e(post.context)}</p><h1>${e(post.title)}</h1><p class="article-deck">${e(post.deck)}</p><div class="article-meta"><span>${e(site.name)}</span><time datetime="${e(post.date)}">${dateLabel(post.date)}</time><span>${e(post.readMinutes)} min read</span></div></header><div class="article-layout"><aside class="article-toc"><nav aria-label="On this page"><h2>In this article</h2><ol>${toc.map((item) => `<li><a href="#${e(item.id)}">${e(item.label)}</a></li>`).join("")}</ol></nav></aside><article class="article-body" aria-label="Article content" data-example="${e(post.example || "")}">${body}<a class="text-link" href="../">← All articles</a></article></div>`;
     output.set(
       `blog/${post.slug}/index.html`,
       page(root, site, {
@@ -124,9 +130,8 @@ export function renderSite(root) {
         prefix: "../../",
         blog: true,
         article: true,
-        modulePath: post.example
-          ? `assets/js/${post.example}-example.js`
-          : null,
+        pageClass: "reading",
+        modulePath: "assets/js/article.js",
         body: article,
       }),
     );

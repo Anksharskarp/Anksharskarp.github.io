@@ -11,3 +11,20 @@ import("./components/logic-board.js")
   .catch(() => {
     /* The labeled diagram remains available. */
   });
+
+const experiments = document.querySelector(".experiment-switch");
+const buttons = [...experiments.querySelectorAll("button")];
+function showExperiment(active) {
+  for (const button of buttons) {
+    button.setAttribute("aria-pressed", String(button === active));
+    document.getElementById(button.getAttribute("aria-controls")).hidden =
+      button !== active;
+  }
+}
+for (const button of buttons)
+  button.addEventListener("click", () => showExperiment(button));
+showExperiment(buttons[0]);
+experiments.hidden = false;
+import("./pendulum-example.js").catch(() => {
+  // The build includes the trace and period without playback.
+});

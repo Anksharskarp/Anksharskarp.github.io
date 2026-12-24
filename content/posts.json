@@ -1,8 +1,37 @@
 [
   {
+    "slug": "timing-a-pendulum",
+    "title": "Timing a pendulum",
+    "description": "Why Sensor Atlas counts nine cycles in a recording of ten swings.",
+    "deck": "Two ways to measure a period from the same gyroscope recording.",
+    "date": "2026-12-23",
+    "readMinutes": 4,
+    "context": "Sensor Atlas Core",
+    "topics": [
+      "JavaScript",
+      "Sensors"
+    ],
+    "featured": true,
+    "example": "pendulum"
+  },
+  {
+    "slug": "plotting-sensor-data",
+    "title": "Plotting sensor data",
+    "description": "How I draw a live trace in React Native without losing brief spikes.",
+    "deck": "How the React Native panel draws a live signal and keeps the original samples for measurements.",
+    "date": "2026-12-23",
+    "readMinutes": 5,
+    "context": "Sensor Atlas React Native",
+    "topics": [
+      "React Native",
+      "Sensors"
+    ],
+    "example": "pulse"
+  },
+  {
     "slug": "gaps-in-a-recording",
-    "title": "How much water went through the pump?",
-    "description": "Five readings, a ten-second gap and two very different answers.",
+    "title": "Gaps in a recording",
+    "description": "What a flow meter can tell you about ten missing seconds.",
     "deck": "A small example from Sensor Atlas on what to do when a sensor stops reporting.",
     "date": "2026-12-20",
     "readMinutes": 2,
@@ -11,12 +40,11 @@
       "Sensors",
       "Numerical integration"
     ],
-    "featured": true,
     "example": "flow"
   },
   {
     "slug": "euler-spiral",
-    "title": "Why Euler’s method draws a spiral",
+    "title": "Euler’s method",
     "description": "A circle makes a useful test case for the differential equations plotter.",
     "deck": "An undamped spring should keep the same amplitude. One step of the solver is enough to see why it grows.",
     "date": "2026-09-08",
@@ -30,8 +58,8 @@
   },
   {
     "slug": "keeping-a-call-alive",
-    "title": "Managing video calls and session expiry in React Native",
-    "pageTitle": "Video Calls and Session Expiry — William Zhang",
+    "title": "Video calls and session expiry",
+    "pageTitle": "Video calls and session expiry — William Zhang",
     "description": "How The Peer Network’s app handles native video, expired API sessions, and navigation when a call ends.",
     "deck": "How I worked with native video events, API session timers, and navigation in The Peer Network’s mobile app during summer 2026.",
     "date": "2026-09-07",

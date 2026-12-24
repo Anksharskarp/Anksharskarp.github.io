@@ -8,6 +8,7 @@ export const styleOrder = [
   "responsive",
   "logic-board",
   "classes",
+  "sensors",
   "tools",
 ];
 export function compileStyles(root) {

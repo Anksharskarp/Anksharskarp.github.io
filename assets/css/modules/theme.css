@@ -194,7 +194,7 @@ a.text-link {
   color: var(--ink);
 }
 .blog-header h1 {
-  font-size: 54px;
+  font-size: 42px;
   letter-spacing: -3px;
   font-weight: 500;
 }
@@ -202,7 +202,7 @@ a.text-link {
   font-size: 15px;
 }
 .article-header h1 {
-  font-size: clamp(32px, 4vw, 48px);
+  font-size: clamp(30px, 3.3vw, 40px);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -2px;
@@ -251,4 +251,57 @@ a.text-link {
 }
 .article-sources {
   font-size: 12px;
+}
+.hero-intro a,
+.featured-copy > p a {
+  text-decoration: underline;
+  text-decoration-color: var(--edge);
+  text-underline-offset: 4px;
+}
+.hero-intro a:hover,
+.featured-copy > p a:hover,
+a.text-link:hover {
+  text-decoration-color: currentColor;
+}
+.main-nav a:not([aria-current]):hover {
+  background: var(--terminal);
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  @view-transition {
+    navigation: auto;
+  }
+  .site-header {
+    view-transition-name: masthead;
+  }
+  ::view-transition {
+    pointer-events: none;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 170ms;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .writing-feature > span,
+  .project-card .text-link span {
+    transition: transform 180ms ease-out;
+  }
+  .writing-feature:is(:hover, :focus-visible) > span {
+    transform: translateX(4px);
+  }
+  .project-card a:is(:hover, :focus-visible) span {
+    transform: translate(2px, -2px);
+  }
+  .experiments:has(button:focus) > div[id]:not([hidden]),
+  .experience-details[open] > :not(summary),
+  .toolkit[open] dl {
+    animation: reveal-detail 200ms ease-out;
+  }
+  @keyframes reveal-detail {
+    from {
+      transform: translateY(5px);
+    }
+    to {
+      transform: none;
+    }
+  }
 }

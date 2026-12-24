@@ -38,6 +38,12 @@ buttons and keyboard arrows rotate and tilt it; Reset and the Home key restore t
 initial view. Tilt is bounded so the board remains understandable. There is no
 automatic rotation, inertia, wheel capture, or page-scroll hijacking.
 
+Hovering a component identifies it in the caption. Explode raises all six
+groups above the board with dashed lines to their footprints. Assemble
+returns them. The 420 ms transition runs only while the separation changes.
+Reduced motion applies the new positions in one frame. Reset and Home also
+reassemble the board.
+
 Component copy currently appears in three places because they serve different
 rendering modes: the visible caption/controls, the scene's `parts` definitions, and
 the SVG fallback. When adding a component, update all three, preserving its key and

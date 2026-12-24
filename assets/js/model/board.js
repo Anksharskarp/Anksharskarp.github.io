@@ -191,7 +191,39 @@ export function createBoard() {
   for (let i = 0; i < 10; i++)
     box(board, [0.12, 0.27, 0.12], [0.7 + i * 0.24, 0.23, 3.27], contact);
   label(board, "WZ / MB-01", 0.55, 3.05, 2.6, 0.15);
+  // Each leader connects the footprint to the component in the exploded view.
+  const guide = new THREE.LineDashedMaterial({
+    color: 0x60655e,
+    dashSize: 0.1,
+    gapSize: 0.1,
+  });
+  materials.push(guide);
+  const lifts = { cpu: 2.8, memory: 2, pcie: 1.3, io: 1.4, power: 1.2, vrm: 1 };
+  const layers = Object.entries(groups).map(([key, part]) => {
+    const { x, z } = new THREE.Box3()
+      .setFromObject(part)
+      .getCenter(new THREE.Vector3());
+    const height = lifts[key];
+    const geometry = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(0, 0, 0),
+      new THREE.Vector3(0, height, 0),
+    ]);
+    const line = new THREE.Line(geometry, guide);
+    line.computeLineDistances();
+    line.position.set(x, 0.12, z);
+    line.visible = false;
+    board.add(line);
+    return { part, height, line };
+  });
   return {
+    separate(fraction) {
+      for (const { part, height, line } of layers) {
+        part.position.y = height * fraction;
+        line.visible = fraction > 0;
+        line.scale.y = fraction;
+      }
+      board.position.y = -fraction * 0.8;
+    },
     board,
     groups,
     dispose() {

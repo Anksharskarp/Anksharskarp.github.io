@@ -1,8 +1,20 @@
 [
   {
+    "id": "photon-lab",
+    "title": "Photon arrival lab",
+    "description": "I simulate light hitting one pixel, then compare the arrival times with the timestamps a detector actually records. The browser view puts the two traces side by side.",
+    "stack": [
+      "Python",
+      "NumPy"
+    ],
+    "link": {
+      "href": "https://github.com/Anksharskarp/Passive-Ultra-Wideband-and-Photon-Cameras",
+      "label": "View source"
+    }
+  },
+  {
     "title": "Asymptotic",
-    "category": "Minecraft",
-    "description": "A Rust launcher and workbench for Minecraft Java Edition. I can open a save offline, slice through the map at a particular height, or measure the period of a redstone clock while it’s running.",
+    "description": "I built a Rust launcher for Minecraft Java Edition. I use it to inspect saves one layer at a time and time redstone pulses while a circuit is running.",
     "stack": [
       "Rust",
       "Fabric"
@@ -13,8 +25,19 @@
     }
   },
   {
+    "title": "Pip",
+    "description": "An offline food guide for iOS and Android. I can look up ingredients, compare foods per 100 grams and plan meals from the same index.",
+    "stack": [
+      "React Native",
+      "TypeScript"
+    ],
+    "link": {
+      "href": "https://github.com/Anksharskarp/Safer-Food-Choices",
+      "label": "View source"
+    }
+  },
+  {
     "title": "Differential equations",
-    "category": "MA 366",
     "description": "Click anywhere in a direction field to draw the solution through that point. Switch to a phase plane to see what happens when you change the damping on a spring.",
     "stack": [
       "JavaScript",
@@ -28,7 +51,6 @@
   {
     "id": "finmath",
     "title": "Finmath",
-    "category": "Boiler Quant",
     "description": "A Python package I worked on with Purdue’s Boiler Quant club. I wrote the C++ time series tools and the Black–Scholes and binomial tree pricing models.",
     "stack": [
       "C++",
@@ -42,7 +64,6 @@
   },
   {
     "title": "Ecofriend",
-    "category": "Congressional App Challenge",
     "description": "I built Ecofriend to help people find local resources after a natural disaster. I entered it in the 2024 Congressional App Challenge and released it on iOS and Android.",
     "stack": [
       "React Native",
