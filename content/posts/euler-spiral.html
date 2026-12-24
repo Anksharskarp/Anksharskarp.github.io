@@ -1,0 +1,42 @@
+<p>
+  In the <a href="../../tools/">plotter</a>, switch to the phase plane and
+  choose the damped oscillator. Set <code>a = 1</code> and <code>b = 0</code>.
+  Start at <code>(2, 0)</code>. With the damping gone, the solution should trace
+  a circle of radius two.
+</p>
+<p>
+  Now try Euler’s method. The longer you let it run, the bigger the circle gets.
+</p>
+{{example}}
+<h2 id="step">One step</h2>
+<p>
+  In this example <code>x′ = y</code> and <code>y′ = −x</code>. At
+  <code>(2, 0)</code> the arrow points straight down. With a step size of 0.1,
+  Euler follows that arrow to <code>(2, −0.2)</code>.
+</p>
+<p>
+  That point is already outside the circle. The arrow was tangent to it. Follow
+  a tangent any distance in either direction and you end up farther from the
+  center.
+</p>
+<h2 id="growth">After ten seconds</h2>
+<p>
+  Write the step size as <code>h</code>. The next point is
+  <code>(x + hy, y − hx)</code>. Square both coordinates and add them. The two
+  cross terms cancel.
+</p>
+<pre
+  tabindex="0"
+  aria-label="Squared radius after one Euler step"
+><code>(x + hy)² + (y − hx)²
+= (1 + h²)(x² + y²)</code></pre>
+<p>
+  With <code>h = 0.1</code>, the squared radius grows by 1% each step. After 100
+  steps the radius is about 3.29. Halve the step size and take 200 steps to
+  cover the same ten seconds. This time the radius ends up around 2.57.
+</p>
+<p>
+  I keep Euler in the plotter alongside Runge–Kutta because you can see that
+  error accumulate. Try running the curve backwards, too. The sign of
+  <code>h</code> changes, but the square stays the same.
+</p>

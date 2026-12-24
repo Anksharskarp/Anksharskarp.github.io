@@ -1,3 +1,4 @@
+import { measureFlow } from "../../assets/js/components/flow.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -39,11 +40,15 @@ test("the existing site renders with its public URLs and links intact", () => {
     [
       "index.html",
       "blog/index.html",
+      "blog/gaps-in-a-recording/index.html",
+      "blog/sql-partial-credit/index.html",
+      "blog/euler-spiral/index.html",
       "blog/keeping-a-call-alive/index.html",
       "tools/index.html",
+      "classes/index.html",
     ],
   );
-  assert.equal(validateSite(root, pages).pages, 4);
+  assert.equal(validateSite(root, pages).pages, 8);
   const home = pages.get("index.html");
   for (const fact of [
     "Undergraduate AI Researcher",
@@ -53,7 +58,8 @@ test("the existing site renders with its public URLs and links intact", () => {
     "1,663 instructional clips from 250 videos",
     "single-photon detection",
     "Black–Scholes",
-    "3.93 / 4.00",
+    "Sensor Atlas",
+    "Asymptotic",
     "May 2028",
   ])
     assert(home.includes(fact), fact);
@@ -173,4 +179,37 @@ test("legacy commands resolve, but inherited properties and HTML are ordinary un
     "<img src=x>",
   ])
     assert.equal(commandDestination(input), null);
+});
+
+test("the explorer publishes just the public course fields", () => {
+  const pages = renderSite(root);
+  assert.match(pages.get("index.html"), /GPA 3\.90 \/ 4\.00/);
+  for (const [path, html] of pages) {
+    assert.doesNotMatch(html, /transcript|quality points|credit hours/i);
+    if (path !== "index.html") assert.doesNotMatch(html, /\bGPA\b/i);
+  }
+  for (const semester of json(root, "courses")) {
+    assert.deepEqual(Object.keys(semester).sort(), ["courses", "term"]);
+    for (const course of semester.courses) {
+      for (const field of Object.keys(course))
+        assert(["code", "title", "link"].includes(field), field);
+      assert(
+        pages.get("classes/index.html").includes(escapeHtml(course.title)),
+      );
+    }
+  }
+});
+
+test("the sample flow integral only covers intervals within the chosen limit", () => {
+  for (const [limit, seconds, volume] of [
+    [1, 0, 0],
+    [2, 2, 0.1],
+    [4, 9, 0.6],
+    [9, 9, 0.6],
+    [10, 19, 1.35],
+  ]) {
+    const result = measureFlow(limit);
+    assert.equal(result.seconds, seconds);
+    assert(Math.abs(result.litres - volume) < 1e-10);
+  }
 });

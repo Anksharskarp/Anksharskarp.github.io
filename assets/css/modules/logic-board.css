@@ -1,12 +1,19 @@
 /* Optional model: every control stays within the original hero column. */
 .logic-board {
   align-self: center;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
   min-width: 0;
   width: 100%;
 }
 .board-viewport {
   width: 100%;
+  grid-column: 1 / -1;
   aspect-ratio: 4 / 3;
+  background: radial-gradient(var(--line) 0.9px, transparent 1px) center / 16px
+    16px;
   position: relative;
 }
 .board-viewport canvas,
@@ -28,28 +35,30 @@
 .logic-board[data-board-state="ready"] .board-fallback {
   visibility: hidden;
 }
+.board-viewport::before,
+.board-viewport::after {
+  content: "+";
+  position: absolute;
+  font: 16px/1 var(--mono);
+  color: var(--edge);
+  pointer-events: none;
+}
+.board-viewport::before {
+  top: 0;
+  left: 0;
+}
+.board-viewport::after {
+  bottom: 0;
+  right: 0;
+}
 .board-caption {
-  padding: 10px 12px;
-  border-top: 1px solid var(--line);
-  background: var(--page);
-  font: 9px/1.6 var(--mono);
+  font: 10px/1.6 var(--mono);
+  color: var(--muted);
 }
 .board-caption strong {
-  display: block;
   font-size: 11px;
-  margin-bottom: 4px;
-}
-.board-caption p {
-  color: var(--muted);
-  margin: 4px 0 0;
-}
-.board-caption .board-specification {
-  font-size: 9px;
-}
-.board-controls {
-  padding: 12px;
-  border-top: 1px solid var(--line);
-  background: var(--panel);
+  color: var(--ink);
+  font-weight: 500;
 }
 .board-controls[hidden] {
   display: none;
@@ -84,18 +93,18 @@
   background: var(--ink);
 }
 .board-details {
+  grid-column: 1 / -1;
   border-top: 1px solid var(--line);
-  background: var(--panel);
 }
 .board-details > summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 10px 12px;
+  padding: 10px 0;
   margin: 0;
   list-style: none;
-  font: 10px/1.5 var(--mono);
+  font: 11px/1.5 var(--mono);
 }
 .board-details > summary::-webkit-details-marker {
   display: none;
@@ -120,24 +129,22 @@
 .board-description {
   margin: 0;
   color: var(--muted);
-  font: 10px/1.6 var(--mono);
+  font: 12px/1.6 var(--mono);
 }
 .board-description {
   padding-top: 10px;
   border-top: 1px solid var(--line);
 }
-@media (max-width: 560px) {
-  .hero-art.logic-board {
-    max-width: 100%;
+@media (min-width: 661px) and (max-width: 1000px), (max-width: 435px) {
+  .logic-board {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .hero-art.logic-board img {
-    width: 100%;
-  }
-  .board-caption strong {
-    font-size: 11px;
-  }
-  .board-viewport {
-    aspect-ratio: 4/3;
+  .board-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px;
   }
 }
 @media print {
@@ -151,8 +158,4 @@
   .board-description {
     display: none;
   }
-}
-
-.hero-layout:has(.logic-board) .hero-copy {
-  align-self: start;
 }

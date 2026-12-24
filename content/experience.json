@@ -5,9 +5,12 @@
     "dates": "Aug 2026 — Present",
     "category": "Research",
     "paragraphsHtml": [
-      "In Professor Sotiris Nousias’s group, developed a Python and NumPy simulation of single-photon detection with a browser interface. The model includes photon arrivals, detection efficiency, dark counts, dead time, timing jitter, and picosecond timestamp quantization.",
-      "Applied Fourier analysis to the simulated timestamps. Numerical tests check photon statistics and spectral peaks under sparse signals, aliasing, detector saturation, and pulse trains."
-    ]
+      "I built a Python and NumPy simulator for single-photon detection. I use it to test how timing jitter, missed photons and the time a detector takes to reset affect the spectrum of a signal."
+    ],
+    "details": {
+      "summary": "Detector model",
+      "bodyHtml": "The browser interface lets me vary detection efficiency, dark counts, dead time and jitter. I check the photon counts and Fourier peaks against test cases with sparse arrivals, pulse trains, aliasing and saturation."
+    }
   },
   {
     "organization": "The Peer Network",
@@ -15,12 +18,17 @@
     "dates": "May 2026 — Present",
     "category": "Mobile development",
     "paragraphsHtml": [
-      "Worked on an eight-person engineering and design team to develop and release a React Native telehealth app on iOS and Android. The app served <strong>900+ users</strong>, with a <strong>34% increase in appointment rebooking</strong>.",
-      "Integrated Amazon Chime for video sessions between licensed peer counselors and patients, supporting the platform’s HIPAA and SOC 2 requirements. Implemented booking through Cronofy with mutex locks to prevent concurrent requests from booking the same slot."
+      "I worked on booking and video calls for a React Native telehealth app. Our team of eight launched it on iOS and Android. The app served <strong>900+ users</strong>, and appointment rebooking rose <strong>34%</strong>."
     ],
     "link": {
       "href": "blog/keeping-a-call-alive/",
       "label": "Read article"
+    },
+    "id": "peer-network",
+    "details": {
+      "summary": "Booking and video",
+      "bodyHtml": "I used Cronofy for scheduling and a mutex to keep two requests from booking the same slot. Amazon Chime handles video calls between patients and licensed peer counselors.",
+      "diagram": "peer-diagram"
     }
   },
   {
@@ -29,8 +37,7 @@
     "dates": "Sep 2025 — Present",
     "category": "Software development",
     "paragraphsHtml": [
-      "Led work on an Electron interface for SeisGo, a Python seismic-analysis package. Analysis time was <strong>34% lower</strong> than with the lab’s Jupyter workflow.",
-      "Added Fourier-series analysis to SeisGo, which is distributed through PyPI."
+      "I led development of an Electron interface for SeisGo and added Fourier series analysis to the Python package. The lab cut seismic analysis time by 34% compared with its Jupyter workflow."
     ]
   },
   {
@@ -39,10 +46,12 @@
     "dates": "May — Aug 2026",
     "category": "Research",
     "paragraphsHtml": [
-      "Developed a search pipeline for <strong>1,663 instructional clips from 250 videos</strong>. Compared TF-IDF, matching over action, object, tool, and supply fields, and hybrid ranking through blinded relevance tests.",
-      "Used OpenCV and PyTorch to classify home-inspection photos by repair category. The classifier reached <strong>83% test accuracy</strong> on Kaggle data.",
-      "Changed a video-generation API workflow to use <strong>16% fewer tokens</strong> while retaining output quality and reducing inference costs."
-    ]
+      "I built a search tool for <strong>1,663 instructional clips from 250 videos</strong>. We ran blind tests to compare TF-IDF with matching on actions, objects, tools and supplies, then tried both together."
+    ],
+    "details": {
+      "summary": "Image classification and video generation",
+      "bodyHtml": "My OpenCV and PyTorch classifier sorted home inspection photos by repair type with 83% test accuracy on Kaggle data. I also cut token use in a video generation workflow by 16% while maintaining output quality."
+    }
   },
   {
     "organization": "University of Pennsylvania",
@@ -50,11 +59,11 @@
     "dates": "Jun 2024 — Aug 2025",
     "category": "Research",
     "paragraphsHtml": [
-      "Analyzed <strong>500,000+ emergency-room cases</strong> across 20 years of records in Professor Chamith Rajapakse’s lab. Trained a PyTorch/Keras network to estimate bone-fracture risk from environmental and movement features."
+      "In Professor Chamith Rajapakse’s lab, I analyzed more than 500,000 emergency room visits over 20 years. I trained a neural network to estimate fracture risk from movement and environmental data."
     ],
     "details": {
       "summary": "Mobility tracking & poster",
-      "bodyHtml": "Developed an Arduino/C++ device to measure mobility for physical-therapy assessment. Co-authored a poster accepted for presentation at the 2025 New England ACSM conference."
+      "bodyHtml": "I built an Arduino mobility tracker for physical therapy assessments and coauthored a poster accepted for the 2025 New England ACSM conference."
     }
   }
 ]

@@ -11,7 +11,8 @@ JavaScript for its calculator; its method notes are static HTML.
 | ---------------------------- | ----------------------------------------------------------------- |
 | `content/site.json`          | Shared page metadata, owner name, contact URLs, and résumé path   |
 | `content/experience.json`    | Work and research entries, in display order                       |
-| `content/projects.json`      | Project cards, in display order                                   |
+| `content/projects.json`      | Project rows, in display order                                   |
+| `content/courses.json`       | Public course codes, titles and related links by semester        |
 | `content/posts.json`         | Article metadata; articles are sorted newest first                |
 | `content/posts/<slug>.html`  | Article body, including references                                |
 | `src/templates/home.html`    | Homepage section layout                                           |
@@ -28,7 +29,7 @@ JavaScript for its calculator; its method notes are static HTML.
 | `assets/js/tools/`           | Equation parser, solver, analysis, plotting, presets, and UI       |
 | `documentation/`             | Maintainer documentation; not copied into the distributable build |
 
-`npm run generate` writes the root `index.html`, blog pages, `tools/index.html`, bundled
+`npm run generate` writes the root `index.html`, blog pages, `classes/index.html`, `tools/index.html`, bundled
 `assets/css/site.css`, and the pinned Three.js browser files under `assets/vendor/`.
 These generated assets are committed for the existing branch-based GitHub Pages
 setup. **Edit the sources, not the generated HTML or bundled stylesheet.**
@@ -45,7 +46,7 @@ Fields named `paragraphsHtml`, `bodyHtml`, and article body files are trusted,
 repository-authored HTML. They may contain links and emphasis. They are not an API
 for rendering submissions from untrusted users.
 
-Public URLs include `index.html`, `blog/`, `blog/keeping-a-call-alive/`, and `tools/`. Legacy
+Public URLs include `index.html`, `classes/`, `blog/`, `blog/keeping-a-call-alive/`, and `tools/`. Legacy
 homepage anchors and terminal commands still resolve to the current sections.
 Old article files are retained when an entry is removed from the index; deleting or
 redirecting an old URL must be an intentional content decision.
@@ -62,7 +63,7 @@ There are no runtime CDN requests. The homepage loads the optional viewer on dem
 blog and tools pages do not load Three.js. Navigation and the terminal initialize before the
 optional model module is requested.
 
-The shared renderer marks Blog or Tools as the current navigation destination and
+The shared renderer marks Classes, Blog or Tools as the current navigation destination and
 selects each page's browser module through `modulePath`. Its optional `pageClass`
 sets a body class for page-specific layout. Tools uses `pageClass: "tools-page"`
 to widen the existing page rails and `modulePath: "assets/js/tools/workspace.js"`

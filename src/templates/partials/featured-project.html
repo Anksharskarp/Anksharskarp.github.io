@@ -1,49 +1,30 @@
-<article class="featured-work">
-  <div class="terminal-bar">
-    <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span
-    ><span>~/work/the-peer-network</span><span class="terminal-tag">2026</span>
-  </div>
-  <div class="featured-grid">
-    <div class="featured-copy">
-      <p class="eyebrow">Mobile development · May 2026–present</p>
-      <h3>The Peer Network</h3>
-      <p>
-        A React Native app for scheduling appointments and video sessions with
-        licensed peer counselors. I worked on its iOS and Android releases,
-        Amazon Chime integration, and Cronofy booking.
-      </p>
-      <a class="text-link" href="blog/keeping-a-call-alive/"
-        >Read article <span aria-hidden="true">↗</span></a
+<article class="featured-work" id="sensor-atlas">
+  <div class="featured-copy">
+    <p class="eyebrow">React Native / TypeScript</p>
+    <h3>Sensor Atlas</h3>
+    <p>
+      I built a React Native SDK for taking measurements with a phone. In Pocket
+      Lab, you can time a pendulum with the gyroscope and replay the same swing
+      sample by sample.
+    </p>
+    <p>
+      The SDK also works with external sensors. In this example a flow sensor
+      misses ten seconds of data. At a four-second cutoff, the calculation skips
+      that stretch.
+    </p>
+    <div class="inline-links">
+      <a
+        class="text-link"
+        href="https://anksharskarp.github.io/device-sensor-atlas/"
+        >Try the demo ↗</a
+      >
+      <a class="text-link" href="blog/gaps-in-a-recording/">Read the note →</a>
+      <a
+        class="text-link"
+        href="https://github.com/Anksharskarp/device-sensor-atlas"
+        >Source ↗</a
       >
     </div>
-    <figure class="architecture-preview">
-      <div class="architecture-node">
-        <span class="node-index">01</span>
-        <div>
-          <strong>Mobile app</strong
-          ><span>React Native / Expo / TypeScript</span>
-        </div>
-      </div>
-      <div class="architecture-connector" aria-hidden="true"></div>
-      <div class="architecture-split">
-        <div class="architecture-node">
-          <div>
-            <strong>Booking &amp; sessions</strong
-            ><span>REST API · Cronofy</span>
-          </div>
-        </div>
-        <div class="architecture-node">
-          <div><strong>Native video</strong><span>Amazon Chime SDK</span></div>
-        </div>
-      </div>
-      <figcaption>
-        Booking and video use separate network connections.
-      </figcaption>
-    </figure>
   </div>
-  <div class="featured-facts">
-    <p><strong>900+</strong><span>users</span></p>
-    <p><strong>iOS + Android</strong><span>platforms</span></p>
-    <p><strong>34%</strong><span>increase in appointment rebooking</span></p>
-  </div>
+  {{flow}}
 </article>

@@ -1,0 +1,46 @@
+<p>
+  Say I’m measuring how much water a pump moves. My first reading is zero. Two
+  seconds later the pump is running at six liters a minute. At five seconds it’s
+  still at six. The next time I hear from the sensor, it’s down to three.
+</p>
+<p>
+  There’s a ten-second gap between those last two readings. I don’t know when
+  the flow dropped.
+</p>
+<h2 id="area">The extra 750 mL</h2>
+<p>
+  I use the trapezoidal rule here. Average the flow rates at the ends of an
+  interval, multiply by the number of seconds between them, then divide by 60
+  because the rates are per minute.
+</p>
+<p>
+  For the first two seconds that works out to 0.1 L. The next three add 0.3 L. I
+  have one more stretch from 15 to 19 seconds at three liters a minute. That’s
+  another 0.2 L.
+</p>
+{{example}}
+<p>
+  Set the maximum gap to ten seconds and the total jumps from 0.600 L to 1.350
+  L. The straight line across the middle accounts for more water than everything
+  else put together.
+</p>
+<h2 id="coverage">What I’d put on the screen</h2>
+<p>
+  If someone unplugged the sensor to move the pump, that line is a pretty bad
+  guess. If the pump was slowing down steadily the whole time, it might be a
+  good one. I can’t tell from five points.
+</p>
+<p>
+  For this example I allow gaps up to four seconds. I’d report
+  <strong>0.600 L over 9 seconds</strong>. Writing just “0.600 L” would make it
+  sound like I knew the pump was off for the other ten.
+</p>
+<p>
+  That’s why the integration result in Sensor Atlas includes the time it covers.
+  You can
+  <a
+    href="https://github.com/Anksharskarp/device-sensor-atlas/blob/main/docs/custom-instruments.md#reproduce-an-interrupted-flow-reading"
+    >run the same five readings</a
+  >
+  through the SDK.
+</p>

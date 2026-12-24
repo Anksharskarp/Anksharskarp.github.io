@@ -1,0 +1,42 @@
+[
+  {
+    "term": "Fall 2026",
+    "courses": [
+      { "code": "CS 25200", "title": "Systems Programming" },
+      { "code": "CS 37300", "title": "Data Mining and Machine Learning" },
+      { "code": "CS 39700", "title": "Honors Seminar" },
+      { "code": "CS 47300", "title": "Web Information Search and Management", "link": { "href": "../blog/sql-partial-credit/", "label": "SQL partial credit" } },
+      { "code": "HONR 22000", "title": "Community of Inquiry" },
+      { "code": "MA 36600", "title": "Ordinary Differential Equations", "link": { "href": "../tools/", "label": "Plot an equation" } }
+    ]
+  },
+  {
+    "term": "Summer 2026",
+    "courses": [
+      { "code": "CS 25000", "title": "Computer Architecture", "link": { "href": "../#board", "label": "Inspect the logic board" } },
+      { "code": "CS 25100", "title": "Data Structures and Algorithms" }
+    ]
+  },
+  {
+    "term": "Spring 2026",
+    "courses": [
+      { "code": "COM 21700", "title": "Science Writing and Presentation" },
+      { "code": "CS 18200", "title": "Foundations of Computer Science" },
+      { "code": "CS 24000", "title": "Programming in C" },
+      { "code": "CS 31100", "title": "Competitive Programming II" },
+      { "code": "MA 34100", "title": "Foundations of Analysis" },
+      { "code": "STAT 41600", "title": "Probability", "link": { "href": "../#finmath", "label": "Finmath" } }
+    ]
+  },
+  {
+    "term": "Fall 2025",
+    "courses": [
+      { "code": "CS 18000", "title": "Problem Solving and Object-Oriented Programming" },
+      { "code": "CS 19300", "title": "Tools" },
+      { "code": "EAPS 10600", "title": "Geosciences in the Cinema" },
+      { "code": "MA 35100", "title": "Elementary Linear Algebra" },
+      { "code": "SCLA 10100", "title": "Critical Thinking and Communication I" },
+      { "code": "STAT 35000", "title": "Introduction to Statistics (Honors)" }
+    ]
+  }
+]

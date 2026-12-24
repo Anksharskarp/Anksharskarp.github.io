@@ -4,7 +4,16 @@ import {
   dateLabel,
   template,
 } from "./templates.mjs";
-export function experienceRow(entry) {
+function linkTo(link) {
+  if (!link) return "";
+  return `<a class="text-link" href="${safeHref(link.href)}">${e(link.label)} <span aria-hidden="true">↗</span></a>`;
+}
+
+function rowId(entry) {
+  return entry.id ? ` id="${e(entry.id)}"` : "";
+}
+
+export function experienceRow(entry, diagram = "") {
   if (
     !entry.organization ||
     !entry.role ||
@@ -13,15 +22,37 @@ export function experienceRow(entry) {
     throw new Error(
       "Experience requires organization, role, and paragraphsHtml",
     );
-  return `<article class="experience-row"><div class="experience-date">${e(entry.dates)}<span>${e(entry.category)}</span></div><div class="experience-content"><h3>${e(entry.organization)}</h3><p class="role">${e(entry.role)}</p>${entry.paragraphsHtml.map((html) => `<p>${html}</p>`).join("")}${entry.link ? `<a class="text-link" href="${safeHref(entry.link.href)}">${e(entry.link.label)} <span aria-hidden="true">↗</span></a>` : ""}${entry.details ? `<details class="experience-details"><summary>${e(entry.details.summary)}</summary><p>${entry.details.bodyHtml}</p></details>` : ""}</div></article>`;
+  const details = entry.details;
+  return `<article class="experience-row"${rowId(entry)}>
+    <div class="experience-date">${e(entry.dates)}<span>${e(entry.category)}</span></div>
+    <div class="experience-content">
+      <h3>${e(entry.organization)}</h3><p class="role">${e(entry.role)}</p>
+      ${entry.paragraphsHtml.map((html) => `<p>${html}</p>`).join("")}
+${linkTo(entry.link)}${
+    details
+      ? `<details class="experience-details"><summary>${e(details.summary)}</summary>
+        <p>${details.bodyHtml}</p>${diagram}</details>`
+      : ""
+  }</div>
+  </article>`;
 }
+
 export function projectCard(project) {
-  if (!project.title || !Array.isArray(project.stack) || !project.link)
-    throw new Error("Project requires title, stack, and link");
-  return `<article class="project-card"><div class="project-top"><span class="eyebrow">${e(project.category)}</span><span class="project-year">${e(project.dates)}</span></div><h3>${e(project.title)}</h3><p>${e(project.description)}</p><p class="stack">${project.stack.map(e).join(" · ")}</p><a class="text-link" href="${safeHref(project.link.href)}">${e(project.link.label)} <span aria-hidden="true">↗</span></a></article>`;
+  if (!project.title || !Array.isArray(project.stack) || !project.description)
+    throw new Error("Project requires title, stack, and description");
+  return `<article class="project-card"${rowId(project)}>
+    <div><h3>${e(project.title)}</h3><p class="stack">${project.stack.map(e).join(" · ")}</p></div>
+    <p>${e(project.description)}</p>${linkTo(project.link)}
+  </article>`;
 }
-export function postCard(post, index, prefix = "", level = 2) {
-  return `<a class="writing-feature" href="${prefix}${post.slug}/"><div class="writing-meta"><span class="eyebrow">~/blog/${String(index + 1).padStart(3, "0")}</span><span>${dateLabel(post.date)}<br>${e(post.readMinutes)} min read</span></div><div><p class="eyebrow">${post.topics.map(e).join(" · ")}</p><h${level}>${e(post.title)}</h${level}><p>${e(post.description)}</p><span class="text-link">Read article <span aria-hidden="true">↗</span></span></div></a>`;
+
+export function postCard(post, prefix = "", level = 2) {
+  return `<a class="writing-feature" href="${prefix}${post.slug}/">
+    <div class="writing-meta"><time datetime="${e(post.date)}">${dateLabel(post.date)}</time>
+      <span>${e(post.readMinutes)} min read</span></div>
+    <div><h${level}>${e(post.title)}</h${level}><p>${e(post.description)}</p></div>
+    <span aria-hidden="true">→</span>
+  </a>`;
 }
 export function page(
   root,
@@ -33,6 +64,7 @@ export function page(
     blog = false,
     article = false,
     tools = false,
+    classes = false,
     pageClass = "",
     modulePath = blog || tools ? null : "assets/js/site.js",
     body,
@@ -42,6 +74,7 @@ export function page(
     homeHref: prefix || "#",
     prefix,
     blogCurrent: blog ? 'aria-current="page"' : "",
+    classesCurrent: classes ? 'aria-current="page"' : "",
     toolsCurrent: tools ? 'aria-current="page"' : "",
     resumePath: e(site.resumePath),
   });
@@ -53,7 +86,7 @@ export function page(
         ? `<a href="mailto:${e(site.email)}">Contact ↗</a>`
         : '<a href="#">Back to top ↑</a>',
     footerLink:
-      blog || tools
+      blog || tools || classes
         ? `<a href="${prefix}">Portfolio ↗</a>`
         : "<span>Portfolio / " + e(site.year) + "</span>",
   });

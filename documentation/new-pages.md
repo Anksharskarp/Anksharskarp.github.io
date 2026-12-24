@@ -77,7 +77,7 @@ for trusted HTML authoring fields.
 | `pageClass` | Optional body class for scoped page layout; it does not load a stylesheet |
 | `modulePath` | Root-relative browser module path, such as `assets/js/tools/workspace.js`; `page()` adds `prefix` |
 | `modulePath: null` | No page-specific module; the shared loader still loads |
-| `blog`, `article`, `tools` | Existing navigation/metadata/footer switches; use them only for those page types |
+| `blog`, `article`, `classes`, `tools` | Existing navigation/metadata/footer switches; use them only for those page types |
 
 Set `modulePath` explicitly for a new standalone page. Its current default is the
 homepage's `assets/js/site.js` unless `blog` or `tools` is true. Add a new navigation
@@ -122,7 +122,7 @@ the utility's data and calculations; avoid new global listeners for local fields
 
 A new top-level route needs an entry in the copy list in
 [`scripts/build.mjs`](../scripts/build.mjs), which currently copies `index.html`,
-`blog`, `tools`, assets, and supporting public files. Registering
+`blog`, `classes`, `tools`, assets, and supporting public files. Registering
 `examples/index.html` in the renderer generates it at the repository root, but
 does not automatically copy an `examples/` directory into `dist/`. A nested route
 under an already copied directory does not need another top-level copy entry.

@@ -8,7 +8,7 @@ modules change. Refresh the browser to see the result.
 
 `src/templates/home.html` places About immediately after the hero and before
 Selected work. The numbered sections are About (01), Selected work (02), Experience
-(03), Blog (04), and Contact (05). About text, education, coursework, and skills
+(03), Blog (04), and Contact (05). About text, education, and skills
 remain in `src/templates/partials/about.html`.
 
 Change section placement in the template's document order, not with CSS ordering.
@@ -17,6 +17,15 @@ Keep the shared header (`src/templates/partials/header.html`), terminal hints
 (`assets/js/components/terminal.js`) in the same order. Preserve existing IDs such
 as `about` and `work` so direct links, legacy aliases, and terminal commands keep
 their destinations.
+
+## Classes
+
+Edit `content/courses.json` in reverse semester order. Each term has a
+`courses` array. Each course needs a `code` such as `CS 47300`, a `title`,
+and optionally a `link` with a label and an href relative to `classes/`.
+The renderer generates a stable anchor such as `#cs-47300`. Only list
+completed courses. Keep academic records, individual grades and future schedules outside
+the repository.
 
 ## Work experience
 
@@ -42,10 +51,10 @@ Add an object to `content/experience.json`. Its position controls display order.
 `link` and `details` are optional. Supply all the other fields. Keep dates and role
 classification consistent with the owner's explicit information.
 
-## Project cards
+## Project rows
 
-Add an object to `content/projects.json` with `title`, `category`, `dates`,
-`description`, `stack` (an array of names), and `link` (`href` and `label`). Card
+Add an object to `content/projects.json` with `title`, `description`, and
+`stack` (an array of names). An `id` and `link` (`href` and `label`) are optional. Row
 layout and escaping are handled by `projectCard` in `scripts/lib/components.mjs`.
 The larger featured project has a different diagram layout and lives in
 `src/templates/partials/featured-project.html`.
@@ -75,10 +84,14 @@ The larger featured project has a different diagram layout and lives in
    derives the contents list from these headings. To use shorter contents labels,
    provide `toc: [{ "id": "section-name", "label": "Short label" }]` in metadata.
    Every referenced ID must exist; broken anchors fail the build.
-4. Set `featured: true` on the post you want on the homepage and remove it from the
-   previous featured post. The blog index is generated automatically. The URL becomes
+4. Set `featured: true` on the post you want first on the homepage and remove it from the
+   previous featured post. The homepage shows three articles. The blog index lists them all. The URL becomes
    `blog/<slug>/`.
 5. Run `npm run check`, then commit the source and generated public files.
+
+To embed one of the shared examples, set `example` to `flow` or `spiral`
+in the post metadata and place `{{example}}` once in the article body.
+The site renderer includes its initial plot and loads its browser module.
 
 `pageTitle` is optional. Article assets can be placed under `assets/`; use
 `../../assets/...` links from the article body. The article body is trusted authored
@@ -87,11 +100,12 @@ event handlers. Label code blocks and make horizontally scrollable blocks keyboa
 focusable, following the existing article.
 
 Shared contact links and résumé location come from `content/site.json`. Education,
-coursework, skills, and the introductory text live in their named partials. Changing
+skills, and the introductory text live in their named partials. Changing
 the featured project, a photograph, or a diagram never requires editing every page.
 
 The current résumé download is `assets/documents/william-zhang-resume.pdf`.
-When replacing it, copy the supplied PDF without editing its text. If the public
+Keep the GPA and remove the phone number from public copies. Verify extracted
+text and links before publishing. If the public
 path changes, update `resumePath`, project links that point to the résumé, the
 `resume` destination in `assets/js/components/terminal.js`, and the PDF browser
 check. Preserve previously published dated files for direct-link compatibility.

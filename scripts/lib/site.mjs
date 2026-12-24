@@ -1,3 +1,6 @@
+import { spiralPlot } from "../../assets/js/components/spiral.js";
+import { flowPlot } from "../../assets/js/components/flow-plot.js";
+import { classExplorer } from "./courses.mjs";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { escapeHtml as e, dateLabel, template } from "./templates.mjs";
@@ -43,12 +46,33 @@ export function renderSite(root) {
       ),
     ]),
   );
+  const flow = template(root, "partials/flow", { plot: flowPlot(4) });
+  const examples = {
+    flow,
+    spiral: template(root, "partials/spiral", { plot: spiralPlot(0.1) }),
+  };
+  const recent = [
+    posts[featuredIndex],
+    ...posts.filter((_, i) => i !== featuredIndex),
+  ];
   const home = template(root, "home", {
     ...parts,
-    featuredProject: template(root, "partials/featured-project"),
+    featuredProject: template(root, "partials/featured-project", { flow }),
     projects: projects.map(projectCard).join("\n"),
-    experience: experience.map(experienceRow).join("\n"),
-    featuredPost: postCard(posts[featuredIndex], featuredIndex, "blog/", 3),
+    experience: experience
+      .map((entry) =>
+        experienceRow(
+          entry,
+          entry.details?.diagram === "peer-diagram"
+            ? template(root, "partials/peer-diagram")
+            : "",
+        ),
+      )
+      .join("\n"),
+    recentPosts: recent
+      .slice(0, 3)
+      .map((p) => postCard(p, "blog/", 3))
+      .join("\n"),
   });
   const output = new Map([
     [
@@ -64,17 +88,24 @@ export function renderSite(root) {
     "blog/index.html",
     page(root, site, {
       title: `Blog — ${site.name}`,
-      description: `Technical writing by ${site.name} on mobile engineering, native video, and software development.`,
+      description: `Notes by ${site.name} on sensors, numerical methods, search and mobile development.`,
       prefix: "../",
       blog: true,
-      body: `<header class="blog-header"><a class="back-link" href="../">← Back to portfolio</a><h1>Blog<span class="name-period">.</span></h1><p>Technical notes from my projects and research.</p></header><section class="blog-list" aria-label="Articles">${posts.map((p, i) => postCard(p, i)).join("\n")}</section>`,
+      body: `<header class="blog-header"><a class="back-link" href="../">← Back to portfolio</a><h1>Blog<span class="name-period">.</span></h1><p>Notes from my projects and classes.</p></header><section class="blog-list" aria-label="Articles">${posts.map((p) => postCard(p)).join("\n")}</section>`,
     }),
   );
-  for (const [index, post] of posts.entries()) {
-    const body = readFileSync(
+  for (const post of posts) {
+    const source = readFileSync(
       join(root, "content/posts", `${post.slug}.html`),
       "utf8",
     );
+    if (post.example && !Object.hasOwn(examples, post.example))
+      throw new Error(`Unknown example: ${post.example}`);
+    if (Boolean(post.example) !== source.includes("{{example}}"))
+      throw new Error(`Check example placeholder for ${post.slug}`);
+    const body = post.example
+      ? source.replace("{{example}}", examples[post.example])
+      : source;
     const toc =
       post.toc ||
       [...body.matchAll(/<h2\s+id="([\w-]+)"[^>]*>(.*?)<\/h2>/gs)].map((m) => ({
@@ -84,7 +115,7 @@ export function renderSite(root) {
           .replace(/\s+/g, " ")
           .trim(),
       }));
-    const article = `<header class="article-header"><a class="back-link" href="../">← All articles</a><p class="eyebrow">${String(index + 1).padStart(3, "0")} / ${e(post.context)}</p><h1>${e(post.title)}</h1><p class="article-deck">${e(post.deck)}</p><div class="article-meta"><span>${e(site.name)}</span><time datetime="${e(post.date)}">${dateLabel(post.date)}</time><span>${e(post.readMinutes)} min read</span></div></header><div class="article-layout"><aside class="article-toc"><nav aria-label="On this page"><h2>In this article</h2><ol>${toc.map((item) => `<li><a href="#${e(item.id)}">${e(item.label)}</a></li>`).join("")}</ol></nav></aside><article class="article-body" aria-label="Article content">${body}</article></div>`;
+    const article = `<header class="article-header"><a class="back-link" href="../">← All articles</a><p class="eyebrow">${e(post.context)}</p><h1>${e(post.title)}</h1><p class="article-deck">${e(post.deck)}</p><div class="article-meta"><span>${e(site.name)}</span><time datetime="${e(post.date)}">${dateLabel(post.date)}</time><span>${e(post.readMinutes)} min read</span></div></header><div class="article-layout"><aside class="article-toc"><nav aria-label="On this page"><h2>In this article</h2><ol>${toc.map((item) => `<li><a href="#${e(item.id)}">${e(item.label)}</a></li>`).join("")}</ol></nav></aside><article class="article-body" aria-label="Article content">${body}<a class="text-link" href="../">← All articles</a></article></div>`;
     output.set(
       `blog/${post.slug}/index.html`,
       page(root, site, {
@@ -93,6 +124,9 @@ export function renderSite(root) {
         prefix: "../../",
         blog: true,
         article: true,
+        modulePath: post.example
+          ? `assets/js/${post.example}-example.js`
+          : null,
         body: article,
       }),
     );
@@ -117,6 +151,19 @@ export function renderSite(root) {
           ]),
         ),
       ),
+    }),
+  );
+  output.set(
+    "classes/index.html",
+    page(root, site, {
+      title: `Class explorer — ${site.name}`,
+      description:
+        "Browse my Purdue coursework by semester or subject and see related projects.",
+      prefix: "../",
+      classes: true,
+      pageClass: "classes-page",
+      modulePath: "assets/js/classes.js",
+      body: classExplorer(root, read("courses")),
     }),
   );
   return output;

@@ -1,6 +1,15 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-const paths = ["/", "/blog/", "/blog/keeping-a-call-alive/", "/tools/"];
+const paths = [
+  "/",
+  "/blog/",
+  "/blog/keeping-a-call-alive/",
+  "/blog/euler-spiral/",
+  "/blog/sql-partial-credit/",
+  "/blog/gaps-in-a-recording/",
+  "/tools/",
+  "/classes/",
+];
 const skipBoot = (page) =>
   page.addInitScript(() =>
     sessionStorage.setItem("wz.portfolio.intro.v2", "seen"),
@@ -21,6 +30,7 @@ test("all pages remain readable at phone, tablet, and desktop widths", async ({
         "About",
         "Work",
         "Experience",
+        "Classes",
         "Blog",
         "Tools",
       ]);
@@ -40,13 +50,15 @@ test("homepage section order and mobile anchors agree with navigation", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   expect(
-    await page.locator("#main > section").evaluateAll((sections) =>
-      sections.map((section) => section.id || "hero"),
-    ),
+    await page
+      .locator("#main > section")
+      .evaluateAll((sections) =>
+        sections.map((section) => section.id || "hero"),
+      ),
   ).toEqual(["hero", "about", "work", "experience", "writing", "contact"]);
   await expect(
     page.locator("#main > section > .section-heading > .eyebrow"),
-  ).toHaveText(["01 / About", "02 / Projects", "03 / Experience", "04 / Blog"]);
+  ).toHaveText(["01", "02", "03", "04", "05"]);
   for (const name of ["About", "Work", "Experience"]) {
     await page.getByRole("link", { name, exact: true }).click();
     await page.waitForTimeout(600);
@@ -233,9 +245,7 @@ test("the PDF remains available and blog pages never load Three.js", async ({
   await skipBoot(page);
   await page.goto("/blog/keeping-a-call-alive/");
   expect(loaded.some((url) => url.includes("/vendor/three/"))).toBe(false);
-  const pdf = await request.get(
-    "/assets/documents/william-zhang-resume.pdf",
-  );
+  const pdf = await request.get("/assets/documents/william-zhang-resume.pdf");
   expect(pdf.ok()).toBe(true);
   expect(pdf.headers()["content-type"]).toContain("pdf");
 });
@@ -325,4 +335,70 @@ test("a vertical touch swipe over the model still scrolls the mobile page", asyn
     .poll(() => page.evaluate(() => scrollY))
     .toBeGreaterThan(start + 40);
   await context.close();
+});
+
+test("classes filter together, clear, and link to related work", async ({
+  page,
+}) => {
+  await skipBoot(page);
+  await page.goto("/");
+  await page.locator("#terminal summary").click();
+  await page.locator("#command-input").fill("/classes");
+  await page.locator("#command-input").press("Enter");
+  await expect(page).toHaveURL(/\/classes\/$/);
+  const rows = page.locator(".semester li:visible");
+  const search = page.getByRole("searchbox");
+  await expect(rows).toHaveCount(20);
+  await page.getByLabel("Semester").selectOption("Fall 2026");
+  await page.getByLabel("Subject").selectOption("CS");
+  await expect(rows).toHaveCount(4);
+  await search.fill("linear algebra");
+  await expect(page.getByRole("status")).toContainText("No classes found");
+  await page.getByRole("button", { name: "Clear" }).click();
+  await expect(rows).toHaveCount(20);
+  await search.fill("cs473");
+  await expect(rows).toHaveCount(1);
+  await rows.getByRole("link").click();
+  await expect(page).toHaveURL(/sql-partial-credit/);
+  await page.getByRole("link", { name: "CS 473", exact: true }).click();
+  await expect(page.locator("#cs-47300")).toBeInViewport();
+});
+
+test("the flow example works with arrow keys in both locations", async ({
+  page,
+}) => {
+  await skipBoot(page);
+  for (const path of ["/", "/blog/gaps-in-a-recording/"]) {
+    await page.goto(path);
+    const slider = page.getByRole("slider");
+    await expect(page.locator("#volume")).toContainText("0.600 L over 9 s");
+    await slider.press("End");
+    await expect(page.locator("#volume")).toContainText("1.350 L over 19 s");
+    await slider.press("ArrowLeft");
+    await expect(page.locator("#volume")).toContainText("0.600 L over 9 s");
+  }
+});
+
+test("course list and example remain readable without scripts", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("http://127.0.0.1:4175/classes/");
+  await expect(page.locator(".semester li:visible")).toHaveCount(20);
+  await expect(page.locator(".course-filters")).toBeHidden();
+  await page.goto("http://127.0.0.1:4175/blog/gaps-in-a-recording/");
+  await expect(page.locator("#gap")).toBeHidden();
+  await expect(page.locator("#volume")).toContainText("0.600 L over 9 s");
+  await context.close();
+});
+
+test("reducing the Euler step limits drift in the oscillator example", async ({
+  page,
+}) => {
+  await skipBoot(page);
+  await page.goto("/blog/euler-spiral/");
+  await expect(page.locator("#radius")).toContainText("3.29");
+  await page.getByRole("slider").press("Home");
+  await expect(page.locator("#radius")).toContainText("2.10");
 });

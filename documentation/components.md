@@ -7,7 +7,7 @@ This document covers component boundaries and behavior.
 ## Shared HTML
 
 The page renderer in `scripts/lib/components.mjs` provides the document head,
-navigation, and footer. Repeated project, experience, and blog cards are pure render
+navigation, and footer. Repeated project, experience, and blog rows are pure render
 functions. They take content objects and return HTML. They do not access the DOM or
 make network requests.
 
@@ -30,6 +30,7 @@ prefix. Tools uses `tools-page` to widen its rails without changing other pages.
 
 `assets/js/site.js` initializes the following modules:
 
+- `flow-example.js` adds a gap slider to the static Sensor Atlas example. The same entry point runs on its article.
 - `components/navigation.js`: active section indicators and legacy anchor aliases.
 - `components/terminal.js`: commands, feedback, and a bounded 100-entry history.
 - `components/logic-board.js`: optional model loading after the viewer approaches
@@ -41,6 +42,11 @@ coordinates first-paint visibility. It owns its modal, timeout, skip, replay,
 reduced-motion, and session-storage behavior. The intro normally closes 1.65 seconds
 after opening; separate fail-safes release the page if setup stalls. A late document
 load cannot reopen an intro whose initial fail-safe has already expired.
+
+The class explorer loads `assets/js/classes.js` to filter the generated
+semester lists in place. The Euler article loads `assets/js/spiral-example.js`
+and uses the same solver as the plotter. Both measurement examples have
+static SVG and text in the initial HTML.
 
 The Tools page uses a separate `assets/js/tools/workspace.js` entry point, chosen by
 the shared renderer. It does not initialize homepage components. Equation parsing,

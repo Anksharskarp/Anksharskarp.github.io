@@ -1,0 +1,35 @@
+<header class="blog-header">
+  <a class="back-link" href="../#about">← Back to portfolio</a>
+  <h1>Class explorer<span class="name-period">_</span></h1>
+  <p>
+    Classes I’ve taken at Purdue and a few projects that use what I learned.
+  </p>
+</header>
+<form class="course-filters" role="search" hidden>
+  <label
+    >Find a class
+    <input
+      type="search"
+      name="query"
+      placeholder="CS 473 or linear algebra"
+      autocomplete="off"
+    />
+  </label>
+  <label
+    >Semester
+    <select name="term">
+      <option value="">All semesters</option>
+      {{terms}}
+    </select>
+  </label>
+  <label
+    >Subject
+    <select name="subject">
+      <option value="">All subjects</option>
+      {{subjects}}
+    </select>
+  </label>
+  <button type="reset" class="pixel-button secondary">Clear</button>
+</form>
+<p class="course-count" role="status">{{total}} classes</p>
+<div class="course-list">{{courses}}</div>

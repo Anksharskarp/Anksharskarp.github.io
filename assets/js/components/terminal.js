@@ -5,6 +5,7 @@ export const destinations = Object.freeze({
   experience: "#experience",
   blog: "blog/",
   tools: "tools/",
+  classes: "classes/",
   writing: "#writing",
   contact: "#contact",
   resume: "assets/documents/william-zhang-resume.pdf",
@@ -34,7 +35,7 @@ export function initTerminal() {
     const command = raw.toLowerCase().replace(/^\//, "");
     if (command === "help") {
       feedback.textContent =
-        "Commands: /about, /work, /experience, /blog, /tools, /writing, /contact, /resume, /clear. ↑ and ↓ browse command history.";
+        "Commands: /about, /work, /experience, /blog, /tools, /classes, /writing, /contact, /resume, /clear. ↑ and ↓ browse command history.";
       return;
     }
     if (command === "clear") {

@@ -1,7 +1,7 @@
 # Theme and design system
 
 This is the visual standard for future pages and components. It records the
-approved site as implemented in September 2026: an off-white terminal/voxel theme
+approved site as implemented in December 2026: an off-white terminal/voxel theme
 with charcoal text, muted green-gray surfaces, monospace type, fine rules, square
 controls, and small hard shadows. The existing portfolio, article, and Tools pages
 are the reference implementations. Keep their visual language when adding content.
@@ -17,7 +17,7 @@ Edit [CSS modules](../assets/css/modules/), not the generated
 [`site.css`](../assets/css/site.css). The cascade is defined in
 [`styles.mjs`](../scripts/lib/styles.mjs):
 
-`base → portfolio → article → theme → responsive → logic-board → tools`
+`base → portfolio → article → theme → responsive → logic-board → classes → tools`
 
 [`base.css`](../assets/css/modules/base.css) defines the variables and baseline.
 [`theme.css`](../assets/css/modules/theme.css) supplies most of the final desktop
@@ -69,8 +69,8 @@ these are specific treatments, not additional general-purpose palette variables:
 | Text selection | `#d6e4d2` background, `#202522` text |
 | Tools dialog backdrop / shadow | `#26292638` / `#26292626` |
 
-Keep surfaces flat. Existing CSS gradients draw faint grid lines and the center
-rule; they are not shaded fills. Keep that distinction when adding a diagram.
+Keep surfaces flat. The board uses a 16px dotted grid and small corner crosses.
+CSS gradients draw the dots and grid lines in the interface, and they are not shaded fills. Keep that distinction when adding a diagram.
 
 The [plot renderer](../assets/js/tools/plot.js) deliberately writes matching color
 and font attributes into SVG so downloaded plots retain their appearance. It uses
@@ -98,14 +98,14 @@ Font metrics can vary by operating system, so allow wrapping and flexible widths
 | Section heading, `.section-heading h2` | `24px`, weight `500`, letter-spacing `-1px`; `22px` at ≤760px |
 | Article h2 / h3 | `24px` / `19px`; h2 becomes `23px` at ≤760px and `22px` at ≤560px |
 | General eyebrow, `.eyebrow` | `11px`, uppercase, weight `400`, letter-spacing `1px`; component overrides may be smaller |
-| Navigation | `12px`; `11px` at ≤760px |
+| Navigation | `12px`; `11px` at ≤840px and `10px` at ≤375px |
 | `.text-link` | `12px/1.6`, underlined with a 5px underline offset |
 | `.pixel-button` | `12px/1.5`; `11px` at ≤760px |
 | Tools label / hint | `12px/1.6` / `11px/1.8` |
 | Tools input and select | `13px/1.6`; `16px` at ≤560px |
 
 Page titles have different roles; there is no single global h1 size. The homepage
-hero uses `clamp(52px, 6.3vw, 82px)` on wide screens. The blog index uses `54px`,
+hero uses `clamp(62px, 7.4vw, 96px)` on wide screens. The blog index uses `54px`,
 then `52px` at ≤760px and `44px` at ≤560px. Articles use
 `clamp(32px, 4vw, 48px)`, then `36px` at ≤760px and `30px` at ≤560px.
 Tools uses `clamp(30px, 3.4vw, 42px)`, then `32px` at ≤560px. All use weight `500`.
@@ -141,8 +141,8 @@ existing component instead of inventing variables or imposing a new spacing grid
 Keep related controls closer together than independent panels. Use empty space
 and rules to separate sections; a border around every sentence adds clutter.
 
-At ≤760px, portfolio cards, experience rows, About, and the article layout become
-single-column. At ≤560px, the header becomes two rows: wordmark and résumé above
+At ≤760px, project and article rows, experience rows, About, and the article layout become
+single-column. At ≤660px, the header becomes two rows: wordmark and résumé above
 the full navigation. Links remain visible. The hero also stacks at that width.
 Tools moves its sidebar above the plot at ≤900px and stacks the sidebar panels
 at ≤560px. Follow the layout's needs; these are existing component breakpoints,
@@ -163,8 +163,8 @@ their text. Plots and the board preserve vertical touch scrolling and pinch zoom
 | Text navigation | `.text-link`: visible underline and optional decorative arrow; use an anchor with a real destination |
 | Numbered section | `.page-section` + `.section-heading`: fine top rule, small outlined corner squares, CSS `#` prefix, optional ordinal eyebrow |
 | Terminal title bar | `.terminal-bar` + `.window-dots`: muted strip, three 7px square marks, concise title/path; marks are `aria-hidden` |
-| Project / article cards | Existing `projectCard()` and `postCard()` renderers; 1px edges and 3px hard shadows |
-| Featured work | `.featured-work`: terminal surface and 4px hard shadow; reuse its full partial when appropriate |
+| Project and article rows | `projectCard()` and `postCard()` use 19px titles, a fine top rule, and 26px vertical padding |
+| Featured work | `.featured-work` pairs a project description with an interactive measurement on the open page |
 | Tools panels | `.ode-panel` / `.ode-plot-panel`: panel fill, 1px edge, 3px hard shadow, separate title/body regions |
 | Supporting detail | Native `<details>` / `<summary>`; compact explanation stays in document flow |
 
@@ -185,6 +185,19 @@ The `ode-*` form styles are scoped beneath `.ode-tool`. There is no global
 panel structure and explicitly scoped form styles. Extract a shared component
 when multiple pages actually need it, and verify both consumers. Adding an `ode-*`
 class alone outside its workspace does not supply the whole behavior.
+
+## Portfolio and classes
+
+The hero gives 45% of its width to the board on desktop. Its caption and
+controls share a row when space permits. About and the featured project use
+the same two columns. List rows use a 24% first column for project names or
+dates. Homepage section numbers appear once at the right of the rule.
+
+The class explorer uses the standard rails and a semester heading beside each
+list. At 900px and below the semester moves above the list. Filters wrap to two
+columns, then one at 660px. Each course has a stable anchor and can link to a
+related article, tool or project. The list and example plots are rendered at
+build time. Their controls appear after the corresponding module loads.
 
 ## Windows and progressive disclosure
 

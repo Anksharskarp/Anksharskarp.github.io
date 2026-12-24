@@ -1,7 +1,7 @@
 # William Zhang — Portfolio
 
 A static portfolio with a terminal/voxel theme, neutral colors, technical articles,
-an optional Three.js logic-board model, and a [differential-equations utility](tools/).
+a [class explorer](classes/), an interactive Three.js logic board, and a [differential-equations utility](tools/).
 Existing GitHub Pages URLs are preserved.
 
 **Writing should be clear, direct, and natural. Do not use marketing-style labels
@@ -26,6 +26,7 @@ are required.
 
 - Work experience: `content/experience.json`
 - Projects: `content/projects.json`
+- Completed courses: `content/courses.json`
 - Blog metadata and articles: `content/posts.json`, `content/posts/`
 - Shared site details: `content/site.json`
 - Page structure and reusable sections: `src/templates/`
@@ -33,7 +34,7 @@ are required.
 - Differential-equations page: `src/templates/tools.html`, `assets/js/tools/`
 - Styles: `assets/css/modules/`
 
-Root HTML, blog pages, `tools/index.html`, and `assets/css/site.css` are generated.
+Root HTML, blog pages, `classes/index.html`, `tools/index.html`, and `assets/css/site.css` are generated.
 Do not edit them directly.
 
 ## Build and check

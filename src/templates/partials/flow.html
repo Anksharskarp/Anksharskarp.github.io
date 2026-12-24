@@ -1,0 +1,16 @@
+<figure class="measurement">
+  <figcaption>Flow rate (L/min) <span>Sample recording</span></figcaption>
+  <output id="volume" for="gap">{{plot}}</output>
+  <label hidden
+    >Max gap
+    <input
+      type="range"
+      id="gap"
+      min="1"
+      max="10"
+      value="4"
+      aria-label="Maximum gap in seconds"
+    />
+    <span id="gap-value">4 s</span>
+  </label>
+</figure>

@@ -1,5 +1,47 @@
 [
   {
+    "slug": "gaps-in-a-recording",
+    "title": "How much water went through the pump?",
+    "description": "Five readings, a ten-second gap and two very different answers.",
+    "deck": "A small example from Sensor Atlas on what to do when a sensor stops reporting.",
+    "date": "2026-12-20",
+    "readMinutes": 2,
+    "context": "Sensor Atlas",
+    "topics": [
+      "Sensors",
+      "Numerical integration"
+    ],
+    "featured": true,
+    "example": "flow"
+  },
+  {
+    "slug": "sql-partial-credit",
+    "title": "How far off is a wrong SQL query?",
+    "description": "What happened when we added a redundant condition to a query and asked our model to grade it again.",
+    "deck": "For CS 473, my team tried to predict partial credit from a query and its correction.",
+    "date": "2026-12-13",
+    "readMinutes": 2,
+    "context": "Purdue · CS 473",
+    "topics": [
+      "SQL",
+      "Machine learning"
+    ]
+  },
+  {
+    "slug": "euler-spiral",
+    "title": "Why Euler’s method draws a spiral",
+    "description": "A circle makes a useful test case for the differential equations plotter.",
+    "deck": "An undamped spring should keep the same amplitude. One step of the solver is enough to see why it grows.",
+    "date": "2026-09-08",
+    "readMinutes": 2,
+    "context": "Differential equations",
+    "example": "spiral",
+    "topics": [
+      "Numerical methods",
+      "JavaScript"
+    ]
+  },
+  {
     "slug": "keeping-a-call-alive",
     "title": "Managing video calls and session expiry in React Native",
     "pageTitle": "Video Calls and Session Expiry — William Zhang",
@@ -8,8 +50,11 @@
     "date": "2026-09-07",
     "readMinutes": 10,
     "context": "The Peer Network · Summer 2026",
-    "topics": ["React Native", "Native video", "Session lifecycle"],
-    "featured": true,
+    "topics": [
+      "React Native",
+      "Native video",
+      "Session lifecycle"
+    ],
     "toc": [
       {
         "id": "two-lifecycles",

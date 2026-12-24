@@ -1,0 +1,107 @@
+.course-filters:not([hidden]) {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 16px;
+  align-items: end;
+}
+.course-filters label,
+.course-count {
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 0;
+}
+.course-filters :is(input, select) {
+  width: 100%;
+  display: block;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  font: 13px var(--mono);
+  height: 40px;
+  padding: 0 10px;
+  margin: 6px 0 0;
+}
+.course-filters select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.course-count {
+  margin: 26px 0;
+}
+.course-list {
+  padding-bottom: 72px;
+}
+.semester:not([hidden]) {
+  display: grid;
+  grid-template-columns: 24% minmax(0, 1fr);
+  gap: 32px;
+  border-top: 1px solid var(--edge);
+  padding-bottom: 32px;
+}
+.semester h2 {
+  padding-top: 19px;
+  font-size: 20px;
+  letter-spacing: -0.8px;
+  font-weight: 500;
+}
+.semester ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.semester li:not([hidden]) {
+  display: grid;
+  grid-template-columns: 12ch minmax(0, 1fr) auto;
+  align-items: baseline;
+  padding: 14px 0;
+  gap: 4px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.semester li:target {
+  background-color: var(--terminal);
+}
+.semester li > span:first-child {
+  color: var(--muted);
+  font-size: 12px;
+}
+.semester .text-link {
+  padding: 0;
+}
+@media (max-width: 900px) {
+  .semester:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .course-filters:not([hidden]) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .course-filters .pixel-button {
+    justify-self: start;
+  }
+}
+@media (max-width: 660px) {
+  .course-filters :is(input, select) {
+    font-size: 16px;
+  }
+  .course-filters:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .semester li:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 660px) {
+  .classes-page .blog-header {
+    padding: 26px 0;
+  }
+  .classes-page .blog-header h1 {
+    margin: 20px 0 12px;
+    font-size: clamp(28px, 8vw, 36px);
+    letter-spacing: -2px;
+  }
+  .classes-page .blog-header p {
+    font-size: 13px;
+  }
+}
