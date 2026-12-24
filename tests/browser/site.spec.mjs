@@ -5,7 +5,6 @@ const paths = [
   "/blog/",
   "/blog/keeping-a-call-alive/",
   "/blog/euler-spiral/",
-  "/blog/sql-partial-credit/",
   "/blog/gaps-in-a-recording/",
   "/tools/",
   "/classes/",
@@ -356,12 +355,11 @@ test("classes filter together, clear, and link to related work", async ({
   await expect(page.getByRole("status")).toContainText("No classes found");
   await page.getByRole("button", { name: "Clear" }).click();
   await expect(rows).toHaveCount(20);
-  await search.fill("cs473");
+  await search.fill("ma366");
   await expect(rows).toHaveCount(1);
   await rows.getByRole("link").click();
-  await expect(page).toHaveURL(/sql-partial-credit/);
-  await page.getByRole("link", { name: "CS 473", exact: true }).click();
-  await expect(page.locator("#cs-47300")).toBeInViewport();
+  await expect(page).toHaveURL(/\/tools\/$/);
+  await expect(page.locator("[data-ode-tool]")).toBeVisible();
 });
 
 test("the flow example works with arrow keys in both locations", async ({

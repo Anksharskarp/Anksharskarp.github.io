@@ -15,19 +15,6 @@
     "example": "flow"
   },
   {
-    "slug": "sql-partial-credit",
-    "title": "How far off is a wrong SQL query?",
-    "description": "What happened when we added a redundant condition to a query and asked our model to grade it again.",
-    "deck": "For CS 473, my team tried to predict partial credit from a query and its correction.",
-    "date": "2026-12-13",
-    "readMinutes": 2,
-    "context": "Purdue · CS 473",
-    "topics": [
-      "SQL",
-      "Machine learning"
-    ]
-  },
-  {
     "slug": "euler-spiral",
     "title": "Why Euler’s method draws a spiral",
     "description": "A circle makes a useful test case for the differential equations plotter.",

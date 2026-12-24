@@ -3,35 +3,50 @@
     "title": "Asymptotic",
     "category": "Minecraft",
     "description": "A Rust launcher and workbench for Minecraft Java Edition. I can open a save offline, slice through the map at a particular height, or measure the period of a redstone clock while it’s running.",
-    "stack": ["Rust", "Fabric"],
-    "link": { "href": "https://enscriptdev.github.io/Asymptotic/", "label": "Field guide" }
+    "stack": [
+      "Rust",
+      "Fabric"
+    ],
+    "link": {
+      "href": "https://enscriptdev.github.io/Asymptotic/",
+      "label": "Field guide"
+    }
   },
   {
     "title": "Differential equations",
     "category": "MA 366",
     "description": "Click anywhere in a direction field to draw the solution through that point. Switch to a phase plane to see what happens when you change the damping on a spring.",
-    "stack": ["JavaScript", "SVG"],
-    "link": { "href": "tools/", "label": "Open plotter" }
-  },
-  {
-    "title": "SQL partial credit",
-    "category": "CS 473",
-    "description": "My team estimated partial credit from the difference between a SQL query and its correction. We compared edits to the text with edits to the query’s syntax tree.",
-    "stack": ["Python", "SQL"],
-    "link": { "href": "blog/sql-partial-credit/", "label": "Read article" }
+    "stack": [
+      "JavaScript",
+      "SVG"
+    ],
+    "link": {
+      "href": "tools/",
+      "label": "Open plotter"
+    }
   },
   {
     "id": "finmath",
     "title": "Finmath",
     "category": "Boiler Quant",
     "description": "A Python package I worked on with Purdue’s Boiler Quant club. I wrote the C++ time series tools and the Black–Scholes and binomial tree pricing models.",
-    "stack": ["C++", "Python", "pybind11"],
-    "link": { "href": "https://github.com/Boiler-Quant/finmath", "label": "View source" }
+    "stack": [
+      "C++",
+      "Python",
+      "pybind11"
+    ],
+    "link": {
+      "href": "https://github.com/Boiler-Quant/finmath",
+      "label": "View source"
+    }
   },
   {
     "title": "Ecofriend",
     "category": "Congressional App Challenge",
     "description": "I built Ecofriend to help people find local resources after a natural disaster. I entered it in the 2024 Congressional App Challenge and released it on iOS and Android.",
-    "stack": ["React Native", "Expo"]
+    "stack": [
+      "React Native",
+      "Expo"
+    ]
   }
 ]

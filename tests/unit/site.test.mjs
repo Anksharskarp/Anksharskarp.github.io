@@ -41,14 +41,13 @@ test("the existing site renders with its public URLs and links intact", () => {
       "index.html",
       "blog/index.html",
       "blog/gaps-in-a-recording/index.html",
-      "blog/sql-partial-credit/index.html",
       "blog/euler-spiral/index.html",
       "blog/keeping-a-call-alive/index.html",
       "tools/index.html",
       "classes/index.html",
     ],
   );
-  assert.equal(validateSite(root, pages).pages, 8);
+  assert.equal(validateSite(root, pages).pages, 7);
   const home = pages.get("index.html");
   for (const fact of [
     "Undergraduate AI Researcher",

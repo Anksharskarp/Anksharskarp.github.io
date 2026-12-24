@@ -5,7 +5,7 @@
       { "code": "CS 25200", "title": "Systems Programming" },
       { "code": "CS 37300", "title": "Data Mining and Machine Learning" },
       { "code": "CS 39700", "title": "Honors Seminar" },
-      { "code": "CS 47300", "title": "Web Information Search and Management", "link": { "href": "../blog/sql-partial-credit/", "label": "SQL partial credit" } },
+      { "code": "CS 47300", "title": "Web Information Search and Management" },
       { "code": "HONR 22000", "title": "Community of Inquiry" },
       { "code": "MA 36600", "title": "Ordinary Differential Equations", "link": { "href": "../tools/", "label": "Plot an equation" } }
     ]
