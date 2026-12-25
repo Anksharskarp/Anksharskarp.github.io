@@ -3,3 +3,9 @@ dist/
 node_modules/
 test-results/
 playwright-report/
+
+# Keep local configuration and academic records out of the public repository.
+.env
+.env.local
+.env.*.local
+*[Tt][Rr][Aa][Nn][Ss][Cc][Rr][Ii][Pp][Tt]*.[Pp][Dd][Ff]

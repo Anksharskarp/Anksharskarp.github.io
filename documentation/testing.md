@@ -88,6 +88,12 @@ generator. A template can exist in `src/templates/` without a corresponding publ
 page until generation runs. Likewise, editing the shared header does not update
 navigation in previously generated HTML.
 
+Review the files Git will publish with `git diff --cached --name-only`.
+The local build excludes hidden files other than `.nojekyll` and PDF names
+containing “transcript”. GitHub Pages serves the repository root, so also
+check for private files in the index. Ignore rules cannot remove a file that
+Git already tracks.
+
 Before a commit intended for publication:
 
 ```sh
