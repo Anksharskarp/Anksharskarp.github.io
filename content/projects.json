@@ -1,5 +1,48 @@
 [
   {
+    "id": "torchtitan",
+    "title": "TorchTitan",
+    "description": "A tokenizer silently cut a 4,002-token document to 513 tokens. I added a check for truncation and padding. I also fixed a bug that dropped FP8 scale factors during DeepSeek V3 checkpoint conversion. On CPU, the converted weights, loss and gradient norm matched a direct load.",
+    "stack": [
+      "PyTorch",
+      "Python"
+    ],
+    "links": [
+      {
+        "href": "https://github.com/pytorch/torchtitan/commit/64072d2451213be0f2d3dffef586794509671327",
+        "label": "Tokenizer"
+      },
+      {
+        "href": "https://github.com/pytorch/torchtitan/commit/437ab4c431eeb89b27e3e58a12a97564a108c002",
+        "label": "FP8 scales"
+      },
+      {
+        "href": "https://github.com/pytorch/torchtitan/commit/55ef5a1ab578fbb33f9283ca95bdc0d12b2022a3",
+        "label": "Revision pin"
+      }
+    ]
+  },
+  {
+    "id": "finmath",
+    "title": "Finmath",
+    "description": "I wrote the C++ time series tools and the Black–Scholes and binomial tree pricing models for Boiler Quant’s Python package.",
+    "stack": [
+      "C++",
+      "Python",
+      "pybind11"
+    ],
+    "links": [
+      {
+        "href": "https://github.com/Boiler-Quant/finmath",
+        "label": "View source"
+      },
+      {
+        "href": "https://pypi.org/project/finmath/",
+        "label": "PyPI"
+      }
+    ]
+  },
+  {
     "id": "photon-lab",
     "title": "Photon arrival lab",
     "description": "Compare the photons that reach a pixel with the ones a detector picks up. Adjust the reset time to see which arrivals it misses.",
@@ -46,20 +89,6 @@
     "link": {
       "href": "tools/",
       "label": "Open plotter"
-    }
-  },
-  {
-    "id": "finmath",
-    "title": "Finmath",
-    "description": "I wrote the C++ time series tools and the Black–Scholes and binomial pricing models for Boiler Quant’s Python package.",
-    "stack": [
-      "C++",
-      "Python",
-      "pybind11"
-    ],
-    "link": {
-      "href": "https://github.com/Boiler-Quant/finmath",
-      "label": "View source"
     }
   },
   {

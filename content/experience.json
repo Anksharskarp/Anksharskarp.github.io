@@ -1,14 +1,15 @@
 [
   {
+    "id": "photon-research",
     "organization": "Purdue University",
     "role": "Undergraduate Researcher · Computer Science",
     "dates": "Aug 2026 — Present",
     "paragraphsHtml": [
-      "I study single-photon detection with Professor Sotiris Nousias. I wrote a simulator to see how much of a signal we can recover when the detector misses photons or records them a little late."
+      "I study single-photon detection with Professor Sotiris Nousias. I tuned a filter to suppress artifacts in a recording made at 100,000 frames per second. It kept 98.7% of the power in the laser’s frequency band."
     ],
     "details": {
-      "summary": "How I test it",
-      "bodyHtml": "I start with a train of light pulses at a known frequency. Then I vary the detector’s reset time, add timing jitter and check whether the same peak still shows up in the spectrum."
+      "summary": "Filtering and simulation",
+      "bodyHtml": "I used a constant false alarm rate (CFAR) filter on the recording. In my <a href=\"#photon-lab\">NumPy simulator</a>, I start with light pulses at a known frequency. I vary the timing jitter and detector saturation, then use Fourier analysis to check whether I can recover that frequency from the photon timestamps."
     }
   },
   {
@@ -17,11 +18,11 @@
     "role": "Mobile App Developer",
     "dates": "Spring 2026 — Present",
     "paragraphsHtml": [
-      "I started on the mobile app through <a href=\"#purdue-stack\">Purdue Stack</a> in spring 2026. I stayed on over the summer and still work on appointment booking and video calls with peer counselors."
+      "I joined the mobile team through <a href=\"#purdue-stack\">Purdue Stack</a> in spring 2026 and stayed on after the semester. Our team of eight shipped the app on iOS and Android. It reached 900+ users, and appointment rebooking rose 34%."
     ],
     "details": {
       "summary": "Booking and video calls",
-      "bodyHtml": "We shipped the React Native app on iOS and Android as a team of eight. The app reached 900+ users, and appointment rebooking rose 34%. I used Cronofy for scheduling and added a lock so two requests couldn’t book the same slot. I also wrote about <a href=\"blog/keeping-a-call-alive/\">what happens when a login expires during a call</a>.",
+      "bodyHtml": "Since May 2026, I’ve worked on booking and video calls in the React Native app. I added a lock so two requests couldn’t book the same slot in Cronofy. I also integrated Amazon Chime for calls with peer counselors and wrote about <a href=\"blog/keeping-a-call-alive/\">what happens when a login expires during a call</a>.",
       "diagram": "peer-diagram"
     }
   },
@@ -49,7 +50,7 @@
         "term": "Fall 2025",
         "name": "Professor Xiaotao Yang",
         "role": "Full-Stack Developer",
-        "description": "We built an interactive desktop app for exploring seismic and geospatial data. I worked on the Electron interface and added Fourier series analysis to SeisGo, the Python package behind it. The lab cut analysis time by 34% compared with its Jupyter workflow."
+        "description": "I led development of the Electron interface for exploring seismic and geospatial data and added Fourier series analysis to SeisGo, the Python package behind it. The lab cut analysis time by 34% compared with its Jupyter workflow."
       }
     ]
   },
@@ -58,11 +59,11 @@
     "role": "Undergraduate AI Researcher",
     "dates": "May — Aug 2026",
     "paragraphsHtml": [
-      "I built a search tool for 1,663 instructional clips from 250 videos. We ran blind tests to see when matching the tools and actions in a clip worked better than matching keywords."
+      "I built a search engine for 1,663 instructional clips from 250 videos. On 462 test queries, keyword search with TF-IDF ranked the right clip first 63% of the time. It beat both structured and hybrid search."
     ],
     "details": {
-      "summary": "Other work",
-      "bodyHtml": "I trained an image classifier to sort home inspection photos by repair type. It reached 83% test accuracy on data from Kaggle. I also reduced token use by 16% in our video generation pipeline."
+      "summary": "Photos and video generation",
+      "bodyHtml": "I trained a PyTorch classifier to sort home inspection photos by repair type. It reached 83% test accuracy on data from Kaggle. I also cut token use in our video generation API calls by 16% while maintaining output quality."
     }
   },
   {
@@ -70,11 +71,11 @@
     "role": "Research Intern · Perelman School of Medicine",
     "dates": "Jun 2024 — Aug 2025",
     "paragraphsHtml": [
-      "In Professor Chamith Rajapakse’s lab, I analyzed 20 years of data from over 500,000 ER visits. I trained a neural network to estimate fracture risk from movement and environmental data."
+      "In Professor Chamith Rajapakse’s lab, I analyzed over 500,000 emergency department visits spanning 20 years. I trained neural networks in PyTorch and Keras to estimate fracture risk from movement and environmental data."
     ],
     "details": {
       "summary": "Mobility tracker",
-      "bodyHtml": "I built an Arduino device to track movement during physical therapy assessments and coauthored a poster accepted for the 2025 New England ACSM conference."
+      "bodyHtml": "I built an Arduino mobility tracker in C++ for physical therapy assessments and coauthored a poster accepted for the 2025 New England ACSM conference."
     }
   }
 ]
