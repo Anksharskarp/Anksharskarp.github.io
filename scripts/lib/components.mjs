@@ -59,9 +59,12 @@ export function experienceRow(entry, diagram = "") {
 export function projectCard(project) {
   if (!project.title || !Array.isArray(project.stack) || !project.description)
     throw new Error("Project requires title, stack, and description");
+  const links = project.links?.length
+    ? `<div class="project-links">${project.links.map(linkTo).join("\n")}</div>`
+    : linkTo(project.link);
   return `<article class="project-card"${rowId(project)}>
     <div><h3>${e(project.title)}</h3><p class="stack">${project.stack.map(e).join(" · ")}</p></div>
-    <p>${e(project.description)}</p>${linkTo(project.link)}
+    <p>${e(project.description)}</p>${links}
   </article>`;
 }
 

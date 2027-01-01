@@ -54,10 +54,15 @@ test("the existing site renders with its public URLs and links intact", () => {
   for (const fact of [
     "Undergraduate AI Researcher",
     "83% test accuracy",
+    "462 test queries",
+    "63%",
     "900+ users",
     "Jun 2024 — Aug 2025",
     "1,663 instructional clips from 250 videos",
     "single-photon detection",
+    "98.7% of the power",
+    "TorchTitan",
+    "4,002-token document to 513 tokens",
     "Black–Scholes",
     "Sensor Atlas",
     "Asymptotic",
@@ -109,13 +114,21 @@ test("adding experience and projects preserves their data and escapes plain text
     dates: "2027",
     description: "Tools & testing",
     stack: ["C++"],
-    link: { href: "https://example.com/project", label: "View source" },
+    links: [
+      { href: "https://example.com/project", label: "View source" },
+      { href: "https://example.com/docs", label: "Docs & examples" },
+    ],
   });
   save(folder, "projects", projects);
   const home = renderSite(folder).get("index.html");
   assert(home.includes("R&amp;D &lt;Lab&gt;"));
   assert(home.includes("<strong>a tool</strong>"));
   assert(home.includes("Tools &amp; testing"));
+  assert(home.includes('href="https://example.com/project">View source'));
+  assert(home.includes('href="https://example.com/docs">Docs &amp; examples'));
+  projects.at(-1).links[1].href = "javascript:alert(1)";
+  save(folder, "projects", projects);
+  assert.throws(() => renderSite(folder), /Unsupported link/);
 });
 test("invalid and duplicate article slugs fail before output can be generated", (t) => {
   const folder = fixture(t),

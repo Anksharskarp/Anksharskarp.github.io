@@ -278,7 +278,7 @@ dd {
   margin: 16px 0 22px -0.04em;
 }
 .hero-intro {
-  text-wrap: pretty;
+  text-wrap: balance;
   max-width: 48ch;
   font-size: 15px;
   letter-spacing: -0.3px;
@@ -332,6 +332,7 @@ dd {
   margin: 2px 0;
   color: var(--muted);
   font-size: 13px;
+  text-wrap: balance;
 }
 .education .inline-links {
   margin-top: 12px;
@@ -439,10 +440,17 @@ dd {
 .project-card .stack {
   margin-top: 6px;
 }
-.project-card > .text-link {
+.project-card > .text-link,
+.project-links {
   justify-self: end;
   min-width: 126px;
   justify-content: end;
+}
+.project-links {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  gap: 4px 16px;
 }
 .experience-row {
   grid-template-columns: 29% minmax(0, 1fr);
@@ -607,9 +615,14 @@ dd {
   .featured-work {
     gap: 30px;
   }
-  .project-card > .text-link {
+  .project-card > .text-link,
+  .project-links {
     min-width: 0;
     justify-self: start;
+  }
+  .project-links {
+    flex-flow: row wrap;
+    justify-content: start;
   }
   .writing-feature > span {
     position: absolute;
@@ -664,6 +677,7 @@ dd {
     font-size: 11px;
   }
 }
-.hero-actions .text-link {
+.hero-actions .text-link,
+.project-links .text-link {
   gap: 5px;
 }

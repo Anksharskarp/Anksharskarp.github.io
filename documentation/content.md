@@ -57,7 +57,9 @@ See Purdue Stack in [experience.json](../content/experience.json).
 ## Project rows
 
 Add an object to `content/projects.json` with `title`, `description`, and
-`stack` (an array of names). An `id` and `link` (`href` and `label`) are optional. Row
+`stack` (an array of names). An `id` and `link` (`href` and `label`) are optional.
+For several destinations, use a `links` array instead of `link`. Give each link
+a short label so they fit side by side on phones. Row
 layout and escaping are handled by `projectCard` in `scripts/lib/components.mjs`.
 The larger featured project has a different diagram layout and lives in
 `src/templates/partials/featured-project.html`.
